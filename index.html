@@ -37,7 +37,7 @@ h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)
   font-weight:700;margin:0 0 18px}
 h2:not(:first-child){margin-top:52px}
 
-.unit{display:block;border:1px solid var(--bd);border-radius:14px;background:var(--card);
+.unit{display:block;margin-bottom:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);
   padding:26px 28px;transition:border-color .16s, transform .16s, background .16s}
 .unit:hover{border-color:var(--acc);transform:translateY(-2px);background:var(--card2)}
 .unit .num{font-family:var(--mono);font-size:11.5px;color:var(--acc);font-weight:600;
@@ -59,11 +59,6 @@ h2:not(:first-child){margin-top:52px}
 .feat h4{margin:0 0 5px;font-size:14px;color:var(--bright);font-weight:650}
 .feat p{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
 
-footer{border-top:1px solid var(--bd);margin-top:20px}
-footer .wrap{padding-top:26px;padding-bottom:40px;font-size:12.5px;color:var(--dim)}
-footer a{color:var(--acc)}
-footer a:hover{text-decoration:underline}
-footer p{margin:0 0 7px}
 @media (max-width:560px){ .go{margin-left:0;width:100%;justify-content:center} }
 </style>
 </head>
@@ -90,6 +85,21 @@ footer p{margin:0 0 7px}
 
     <h2>Unidades disponibles</h2>
 
+    <a class="unit" href="ud04/">
+      <span class="num">Unidad 4</span>
+      <h3>Estructuras de datos dinámicas</h3>
+      <p>Del array de tamaño fijo al Java Collection Framework: colecciones, listas
+         <code>ArrayList</code> y <code>LinkedList</code>, conjuntos, mapas <code>HashMap</code>,
+         clases envoltorio, recorridos con for-each e iteradores. Con anexos de excepciones,
+         fechas, formato decimal y expresiones regulares.</p>
+      <div class="foot">
+        <span class="chip">56 pasos</span>
+        <span class="chip">7 capítulos</span>
+        <span class="chip">Listas · Conjuntos · Mapas · Iteradores</span>
+        <span class="go">Abrir el tutorial →</span>
+      </div>
+    </a>
+
     <a class="unit" href="ud05/">
       <span class="num">Unidad 5</span>
       <h3>POO: clases y objetos</h3>
@@ -114,21 +124,12 @@ footer p{margin:0 0 7px}
     <div class="feat">
       <div><h4>Paso a paso</h4><p>Las flechas ← y → avanzan y retroceden. La tecla T abre el temario completo.</p></div>
       <div><h4>Narración</h4><p>La barra espaciadora lee el paso en voz alta. Los términos técnicos se pronuncian en inglés.</p></div>
-      <div><h4>Memoria y UML</h4><p>Paneles que dibujan la pila, el montón y el diagrama de clases en cada momento.</p></div>
+      <div><h4>Paneles visuales</h4><p>Dibujan la colección, la memoria o el diagrama de clases en cada paso, según lo que toque.</p></div>
       <div><h4>Explora por tu cuenta</h4><p>Puedes abrir cualquier fichero del árbol del proyecto y volver después al paso.</p></div>
     </div>
 
   </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Material docente elaborado a partir de los apuntes de la unidad y complementado con
-       <a href="https://jmabadlopez.github.io/programacion/unidades/ud05/">jmabadlopez.github.io/programacion</a>
-       y <a href="https://prg-eljust.github.io/prg/">prg-eljust.github.io/prg</a>.</p>
-    <p>Publicado con GitHub Pages.</p>
-  </div>
-</footer>
 
 </body>
 </html>

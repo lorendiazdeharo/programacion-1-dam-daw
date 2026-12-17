@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2b2d30">
+<meta name="description" content="Tutorial interactivo de estructuras de datos dinámicas en Java: colecciones, listas, conjuntos, mapas, iteradores y expresiones regulares, con IntelliJ IDEA.">
+<title>Unidad 4 · Estructuras de datos dinámicas en Java</title>
+<meta name="claude:search" content="Tutorial interactivo de estructuras de datos dinámicas en Java: el Java Collection Framework, listas ArrayList y LinkedList, conjuntos, mapas HashMap, clases envoltorio, iteradores, excepciones, fechas, formato decimal y expresiones regulares. Se recorre en 56 pasos dentro de una reproducción de IntelliJ IDEA, con el código a la izquierda y paneles que dibujan la colección, la jerarquía de clases, las tablas de métodos y la consola. También puede buscarse como apuntes de colecciones en Java o unidad 4 de Programación de DAM y DAW.">
+<style>
+/* ===================== TEMAS (IntelliJ IDEA New UI) ===================== */
+:root{
+  --mono:ui-monospace,"JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --acc:#3574f0;
+  --accTx:#ffffff;
+}
+html[data-theme="dark"]{
+  --bg:#1e1f22; --chrome:#2b2d30; --chrome2:#26282c; --title:#323438; --sunken:#1b1c1f;
+  --bd:#393b40; --bd2:#4e5157;
+  --tx:#bcbec4; --dim:#80848e; --bright:#dfe1e5;
+  --sel:#2e436e; --hover:#3c4147;
+  --kw:#cf8e6d; --ann:#b3ae60; --str:#6aab73; --num:#2aacb8; --cmt:#7a7e85; --ty:#c77dbb; --fn:#56a8f5; --tag:#e8bf6a;
+  --hl:rgba(53,116,240,.16); --hlbd:#3574f0;
+  --err:#ff6b68; --warnc:#e3b341; --info:#56a8f5; --okc:#5fa36b;
+  --thead:#33363b; --row2:#232529;
+  --heap:#2a2d33; --stackc:#272b31;
+}
+html[data-theme="light"]{
+  --bg:#ffffff; --chrome:#f7f8fa; --chrome2:#ebecf0; --title:#dfe1e5; --sunken:#fafafa;
+  --bd:#c9ccd6; --bd2:#a9aeb8;
+  --tx:#2b2b2b; --dim:#6b6b6b; --bright:#000000;
+  --sel:#d4e2ff; --hover:#e6ebf5;
+  --kw:#0033b3; --ann:#9e880d; --str:#067d17; --num:#1750eb; --cmt:#8c8c8c; --ty:#000000; --fn:#00627a; --tag:#174ad4;
+  --hl:rgba(53,116,240,.14); --hlbd:#2c62d6;
+  --err:#c0392b; --warnc:#a67c00; --info:#0b63c5; --okc:#2a7a3f;
+  --thead:#e8eaf0; --row2:#f5f7f9;
+  --heap:#f2f4f8; --stackc:#eef1f6;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ui);font-size:13px;overflow:hidden}
+button,select{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;font-size:inherit}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:6px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+.app{display:flex;flex-direction:column;height:100vh;min-height:0}
+
+/* ===================== BARRA DE TÍTULO ===================== */
+.titlebar{display:flex;align-items:center;height:28px;padding:0 11px;background:var(--title);
+  border-bottom:1px solid var(--bd);flex-shrink:0;position:relative;user-select:none}
+.lights{display:flex;gap:7px;flex-shrink:0;z-index:1}
+.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.wintitle{position:absolute;left:0;right:0;text-align:center;font-size:11.5px;color:var(--tx);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 130px;pointer-events:none}
+.wintitle b{font-weight:600;color:var(--bright)}
+.wintitle .ws{opacity:.7}
+
+/* ===================== TOOLBAR DEL IDE ===================== */
+.toolbar{display:flex;align-items:center;gap:2px;height:32px;padding:0 8px;background:var(--chrome);
+  border-bottom:1px solid var(--bd);flex-shrink:0;overflow:hidden}
+.tb{width:24px;height:22px;border-radius:4px;display:grid;place-items:center;color:var(--tx);
+  font-size:12px;opacity:.78;flex-shrink:0}
+.tb:hover{background:var(--hover);opacity:1}
+.tb.run{color:#3fa34d;opacity:1;font-size:13px}
+.tb.dbg{color:#c7873b;opacity:1}
+.tb.stop{color:#b14d44}
+.tb[disabled]{opacity:.28;cursor:default}
+.tb[disabled]:hover{background:none}
+.dots{width:0;border-left:1px dotted var(--bd2);height:17px;margin:0 6px;flex-shrink:0;opacity:.8}
+.toolbar .right{margin-left:auto;display:flex;align-items:center;gap:2px}
+.runcfg{display:flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 9px;border-radius:6px;
+  border:1px solid var(--bd);color:var(--tx);margin:0 6px;flex-shrink:0;white-space:nowrap}
+.runcfg .ic{width:13px;height:13px}
+.runpill{display:flex;align-items:center;gap:5px;font-size:10.5px;font-family:var(--mono);
+  padding:2px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--dim);margin-left:4px;flex-shrink:0}
+.runpill i{width:6px;height:6px;border-radius:50%;background:var(--dim);display:block}
+.runpill.up{color:var(--okc);border-color:var(--okc)}
+.runpill.up i{background:var(--okc);box-shadow:0 0 6px var(--okc)}
+
+/* ===================== BARRA DEL TUTORIAL ===================== */
+.tutbar{display:flex;align-items:center;gap:9px;height:36px;padding:0 10px;background:var(--chrome2);
+  border-bottom:1px solid var(--bd);flex-shrink:0}
+.pill{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:7px;background:var(--chrome);
+  border:1px solid var(--bd);font-size:12px;color:var(--tx);white-space:nowrap}
+.pill:hover{background:var(--hover)}
+.pill.on{background:var(--sel);color:var(--bright);border-color:var(--bd2)}
+.views{display:flex;gap:2px;background:var(--chrome);border:1px solid var(--bd);border-radius:7px;padding:2px}
+.views button{padding:4px 11px;border-radius:5px;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.views button:hover{color:var(--bright)}
+.views button[aria-pressed="true"]{background:var(--sel);color:var(--bright)}
+.tutbar .right{margin-left:auto;display:flex;align-items:center;gap:7px}
+.tutbar .unit{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tutbar .unit b{color:var(--bright);font-weight:600}
+
+/* ===================== CUERPO ===================== */
+.body{flex:1;display:flex;min-height:0}
+.rail{width:30px;background:var(--chrome);border-right:1px solid var(--bd);display:flex;flex-direction:column;
+  align-items:center;padding-top:6px;gap:3px;flex-shrink:0}
+.rail button{width:22px;height:22px;border-radius:4px;display:grid;place-items:center;color:var(--dim);font-size:12px}
+.rail button:hover{background:var(--hover);color:var(--bright)}
+.rail button[aria-pressed="true"]{background:var(--sel);color:var(--bright)}
+
+.split{width:5px;flex-shrink:0;cursor:col-resize;background:transparent;position:relative;z-index:5}
+.split::after{content:"";position:absolute;inset:0 2px;background:var(--bd);opacity:0;transition:opacity .12s}
+.split:hover::after,.split.drag::after{opacity:1;background:var(--acc)}
+.split.hidden{display:none}
+body.resizing{cursor:col-resize;user-select:none}
+
+/* --- Project tool window --- */
+.pexp{width:250px;background:var(--sunken);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.pexp.hidden{display:none}
+.viewhead{display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--chrome);
+  border-bottom:1px solid var(--bd);font-size:11.5px;flex-shrink:0}
+.viewhead .ttl{display:flex;align-items:center;gap:6px;color:var(--bright);font-weight:600}
+.viewhead .tools{margin-left:auto;display:flex;gap:2px;color:var(--dim)}
+.tree{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 0 14px;font-size:12.5px;line-height:1.85;white-space:nowrap}
+.tn{display:flex;align-items:center;gap:5px;padding:0 8px 0 var(--ind);overflow:hidden;text-overflow:ellipsis}
+.tn.f{cursor:pointer}
+.tn.f:hover{background:var(--hover)}
+.tn.f.on{background:var(--sel);color:var(--bright)}
+.tn.f.on::after{content:"";margin-left:auto;width:5px;height:5px;border-radius:50%;background:var(--acc);flex-shrink:0}
+.ic{width:14px;height:14px;flex-shrink:0;display:inline-grid;place-items:center;font-size:9.5px;font-weight:700;border-radius:3px}
+.ic.prj{background:#8a6d3b;color:#fff}.ic.src{background:#3574f0;color:#fff}
+.ic.pkg{background:#7a8ea8;color:#fff;font-size:8px}.ic.cls{background:#3f7bbf;color:#fff}
+.ic.int{background:#5fa36b;color:#fff}.ic.lib{background:#6a5f8d;color:#fff;font-size:8px}
+.ic.cfg{background:#8d8d8d;color:#fff;font-size:8px}
+.caret{width:10px;color:var(--dim);font-size:9px;flex-shrink:0}
+
+/* --- zona central --- */
+.center{flex:1;display:flex;flex-direction:column;min-width:0}
+.editorRow{flex:1;display:flex;min-height:0}
+.editorCol{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.editorCol.hidden{display:none}
+.etabs{display:flex;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0;overflow-x:auto;overflow-y:hidden}
+.etabs::-webkit-scrollbar{height:0}
+.etab{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;font-size:12.5px;color:var(--dim);
+  border-right:1px solid var(--bd);white-space:nowrap}
+.etab:hover{background:var(--hover)}
+.etab[aria-selected="true"]{background:var(--bg);color:var(--bright);box-shadow:inset 0 2px 0 var(--acc)}
+.etab .x{opacity:.45;font-size:12px}
+.crumbs{display:flex;align-items:center;gap:5px;padding:3px 10px;font-size:11px;color:var(--dim);
+  background:var(--chrome2);border-bottom:1px solid var(--bd);flex-shrink:0;white-space:nowrap;overflow:hidden}
+.crumbs i{font-style:normal;opacity:.5}
+.explorebar{display:flex;align-items:center;gap:9px;padding:5px 11px;
+  background:color-mix(in srgb,var(--info) 14%,transparent);
+  border-bottom:1px solid var(--bd);font-size:11.5px;color:var(--bright);flex-shrink:0}
+.explorebar.hidden{display:none}
+.explorebar button{margin-left:auto;padding:3px 10px;border-radius:5px;border:1px solid var(--bd2);font-size:11px}
+.explorebar button:hover{background:var(--hover)}
+
+.code{flex:1;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.6;padding:6px 0 50px;min-height:0}
+.ln{display:flex;scroll-margin:140px}
+.ln .n{width:48px;text-align:right;padding-right:12px;color:var(--dim);opacity:.6;user-select:none;flex-shrink:0}
+.ln .c{white-space:pre;flex:1;padding-right:24px}
+.ln.on{background:var(--hl);box-shadow:inset 3px 0 0 var(--hlbd)}
+.ln.on .n{color:var(--hlbd);opacity:1}
+@keyframes flash{0%{background:transparent}28%{background:color-mix(in srgb,var(--acc) 30%,transparent)}100%{background:var(--hl)}}
+.ln.on.flash{animation:flash .9s ease-out}
+.kw{color:var(--kw);font-weight:600}.an{color:var(--ann)}.st{color:var(--str)}.nu{color:var(--num)}
+.cm{color:var(--cmt);font-style:italic}.ty{color:var(--ty)}.fn{color:var(--fn)}.tg{color:var(--tag)}
+
+/* --- panel derecho --- */
+.side{width:440px;background:var(--sunken);border-left:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;min-height:0}
+.side.hidden{display:none}
+.side.full{width:auto !important;flex:1;border-left:0}
+.side.full .sbody{max-width:1120px;width:100%;margin:0 auto}
+.sbody{flex:1;overflow:auto;padding:12px 14px 26px;min-height:0}
+.stabs{display:flex;gap:2px;padding:4px 8px;background:var(--chrome2);border-bottom:1px solid var(--bd);
+  flex-shrink:0;overflow-x:auto;white-space:nowrap}
+.stabs::-webkit-scrollbar{height:0}
+.stabs button{padding:4px 10px;border-radius:5px;font-size:11.5px;color:var(--dim);flex-shrink:0;white-space:nowrap}
+.stabs button:hover{color:var(--bright)}
+.stabs button[aria-selected="true"]{background:var(--sel);color:var(--bright)}
+
+.hint{font-size:11.5px;color:var(--dim);line-height:1.6;margin:0 0 12px}
+.hint b{color:var(--bright)}
+.hint code{font-family:var(--mono);font-size:11px}
+
+/* ===================== PANEL DE COLECCIÓN ===================== */
+.colwrap{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
+.colhead{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;
+  background:var(--thead);border:1px solid var(--bd);border-radius:7px;padding:7px 11px}
+.colhead .ty2{color:var(--ty)}
+.colhead .nm{color:var(--bright);font-weight:700}
+.colhead .cnt{margin-left:auto;color:var(--dim)}
+
+/* lista y array: celdas con índice */
+.cells{display:flex;flex-wrap:wrap;gap:8px}
+.cell{min-width:104px;border:1px solid var(--bd2);border-radius:7px;background:var(--heap);overflow:hidden}
+.cell .ix{font-family:var(--mono);font-size:10px;color:var(--dim);background:var(--chrome);
+  padding:2px 7px;border-bottom:1px solid var(--bd);text-align:center}
+.cell .vl{font-family:var(--mono);font-size:12.5px;color:var(--num);font-weight:600;
+  padding:8px 10px;text-align:center;white-space:nowrap}
+.cell.nuevo{border-color:var(--okc);box-shadow:0 0 0 1px color-mix(in srgb,var(--okc) 45%,transparent)}
+.cell.cambia{border-color:var(--acc);background:var(--hl)}
+.cell.cambia .vl{color:var(--bright)}
+.cell.dup{border-style:dashed;border-color:var(--warnc)}
+.cell.susp .vl{color:var(--err)}
+.cell.vacio{border-style:dashed;opacity:.42}
+.cell.vacio .vl{color:var(--dim)}
+.cell.rech{border-color:var(--err);opacity:.55;position:relative}
+.cell.rech .vl{color:var(--err);text-decoration:line-through}
+.cell.rech .ix{color:var(--err)}
+
+/* conjunto: bolsa sin índices */
+.bag{display:flex;flex-wrap:wrap;gap:9px;border:1.5px dashed var(--bd2);border-radius:14px;padding:14px}
+.chipv{font-family:var(--mono);font-size:12.5px;color:var(--num);font-weight:600;
+  border:1px solid var(--bd2);border-radius:999px;padding:5px 14px;background:var(--heap)}
+.chipv.nuevo{border-color:var(--okc)}
+.chipv.rech{border-color:var(--err);color:var(--err);text-decoration:line-through;opacity:.55}
+
+/* mapa: parejas clave -> valor */
+.pairs{display:flex;flex-direction:column;gap:7px}
+.pair{display:flex;align-items:stretch;border:1px solid var(--bd2);border-radius:7px;overflow:hidden;background:var(--heap)}
+.pair .k{font-family:var(--mono);font-size:12px;color:var(--ann);font-weight:600;padding:8px 12px;
+  background:var(--chrome);border-right:1px solid var(--bd);min-width:150px}
+.pair .ar{display:grid;place-items:center;padding:0 10px;color:var(--acc);font-size:13px}
+.pair .v{font-family:var(--mono);font-size:12px;color:var(--num);font-weight:600;padding:8px 12px;flex:1}
+.pair.cambia{border-color:var(--acc);background:var(--hl)}
+.pair.cambia .v{color:var(--bright)}
+
+.colnote{padding:10px 12px;border-left:3px solid var(--acc);background:var(--hl);
+  font-size:12.5px;line-height:1.6;border-radius:0 6px 6px 0}
+.colnote code{font-family:var(--mono);font-size:11.5px}
+
+/* ===================== PANEL DE JERARQUÍA ===================== */
+.jerwrap{display:flex;flex-direction:column;gap:16px;max-width:760px;margin:0 auto}
+.rama{border:1px solid var(--bd);border-radius:9px;overflow:hidden}
+.rama > .raiz{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--thead)}
+.rama > .raiz .nd{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--bright)}
+.rama > .raiz .ds{font-size:11.5px;color:var(--dim)}
+.rama .hijos{padding:10px 12px;display:flex;flex-direction:column;gap:9px}
+.nodo{border-left:2px solid var(--bd2);padding-left:12px}
+.nodo > .cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tagn{font-family:var(--mono);font-size:12px;font-weight:700;border-radius:5px;padding:2px 9px}
+.tagn.i{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);border:1px solid var(--acc)}
+.tagn.c{background:color-mix(in srgb,var(--okc) 20%,transparent);color:var(--okc);border:1px solid var(--okc)}
+.tagn.ok{background:color-mix(in srgb,var(--okc) 20%,transparent);color:var(--okc);border:1px solid var(--okc)}
+.tagn.bad{background:color-mix(in srgb,var(--warnc) 20%,transparent);color:var(--warnc);border:1px solid var(--warnc)}
+.nodo > .cab .ds{font-size:11.5px;color:var(--dim)}
+.impls{display:flex;flex-direction:column;gap:5px;margin:7px 0 0 6px}
+.impl{display:flex;align-items:baseline;gap:9px;font-size:11.5px}
+.impl .nm2{font-family:var(--mono);font-size:12px;color:var(--bright);
+  background:var(--chrome2);border:1px solid var(--bd);border-radius:5px;padding:1px 8px;white-space:nowrap}
+.impl .ds{color:var(--dim)}
+.jernote{font-size:12.5px;line-height:1.6;color:var(--tx);border-left:3px solid var(--acc);
+  background:var(--hl);padding:10px 12px;border-radius:0 6px 6px 0}
+
+/* ===================== PANEL DE TABLA ===================== */
+table.grid{border-collapse:collapse;width:100%;font-size:11.5px}
+table.grid th{background:var(--thead);color:var(--bright);font-weight:600;text-align:left;padding:7px 9px;
+  border:1px solid var(--bd);position:sticky;top:0}
+table.grid td{padding:6px 9px;border:1px solid var(--bd);vertical-align:top;line-height:1.55}
+table.grid tr:nth-child(even) td{background:var(--row2)}
+table.grid td:first-child{font-family:var(--mono);color:var(--ann);white-space:nowrap}
+table.grid td.si{color:var(--okc);font-weight:600}
+table.grid td.no{color:var(--err)}
+
+/* ===================== CONSOLA ===================== */
+.console{font-family:var(--mono);font-size:11.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.console .err{color:var(--err)}
+.console .inf{color:var(--dim)}.console .warn{color:var(--warnc)}
+.console .ok{color:var(--okc)}
+
+/* ===================== TEORÍA ===================== */
+.teoria{flex:1;overflow:auto;padding:26px 0 70px;min-height:0}
+.tcard{max-width:880px;margin:0 auto;padding:0 32px;line-height:1.72;font-size:14px}
+.tcard h3{font-size:22px;color:var(--bright);margin:0 0 4px;font-weight:650;letter-spacing:-.2px}
+.tcard .kicker{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc);margin-bottom:18px;font-weight:600}
+.tcard h4{font-size:13.5px;color:var(--bright);margin:22px 0 7px;font-weight:650}
+.tcard p{margin:0 0 13px}
+.tcard ul,.tcard ol{margin:0 0 13px;padding-left:22px}
+.tcard li{margin-bottom:5px}
+.tcard dl{margin:0 0 13px}
+.tcard dt{font-family:var(--mono);color:var(--ann);font-size:12.5px;margin-top:11px;font-weight:600}
+.tcard dd{margin:3px 0 0 0;padding-left:16px;border-left:2px solid var(--bd)}
+.tcard code{font-family:var(--mono);font-size:12.5px;background:var(--chrome2);border:1px solid var(--bd);
+  padding:1px 5px;border-radius:4px;color:var(--ann)}
+.tcard pre.mini{font-family:var(--mono);font-size:12px;background:var(--chrome2);border:1px solid var(--bd);
+  border-radius:6px;padding:11px 13px;overflow-x:auto;margin:0 0 13px;line-height:1.55;color:var(--tx)}
+.tcard pre.mini code{background:none;border:0;padding:0}
+.tcard .warn,.tcard .note{padding:11px 14px;border-radius:0 6px 6px 0;margin:0 0 13px;font-size:13px}
+.tcard .warn{border-left:3px solid var(--warnc);background:color-mix(in srgb,var(--warnc) 11%,transparent)}
+.tcard .note{border-left:3px solid var(--info);background:color-mix(in srgb,var(--info) 10%,transparent)}
+.tcard .cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0 0 13px}
+.tcard .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:0 0 13px}
+.tcard .box{border:1px solid var(--bd);border-radius:7px;padding:13px 15px;background:var(--chrome2)}
+.tcard .box h4{margin:0 0 6px;font-size:12.5px;color:var(--bright)}
+.tcard .box p{margin:0 0 5px;font-size:12.5px}
+.tcard .box p.s{color:var(--dim);font-size:11.5px;margin:0}
+.tcard .box.ok{border-color:var(--okc)}
+.tcard .box.bad{border-color:var(--warnc)}
+.tcard table.tbl{border-collapse:collapse;width:100%;font-size:12.5px;margin:0 0 13px}
+.tcard table.tbl th{background:var(--thead);text-align:left;padding:7px 10px;border:1px solid var(--bd);color:var(--bright)}
+.tcard table.tbl td{padding:6px 10px;border:1px solid var(--bd);vertical-align:top}
+.tcard table.tbl td:first-child{font-family:var(--mono);font-size:12px;color:var(--ann)}
+@media (max-width:760px){ .tcard .cols,.tcard .cols3{grid-template-columns:1fr} }
+
+/* --- pregunta de comprensión --- */
+.ask{border:1px solid var(--bd);border-left:3px solid var(--info);border-radius:0 8px 8px 0;
+  background:color-mix(in srgb,var(--info) 8%,transparent);padding:13px 16px;margin:0 0 15px}
+.ask .lbl{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--info);font-weight:700;margin-bottom:5px}
+.ask .qq{font-size:13.5px;color:var(--bright);line-height:1.5;margin:0 0 9px;font-weight:550}
+.ask button{font-size:11.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--bd2);color:var(--tx)}
+.ask button:hover{background:var(--hover)}
+.ask .aa{display:none;margin:9px 0 0;font-size:13px;line-height:1.6;padding-top:9px;border-top:1px solid var(--bd)}
+.ask.open .aa{display:block}
+.ask.open button{display:none}
+
+/* --- ventana Run --- */
+.bottomv{height:180px;background:var(--sunken);border-top:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0}
+.bottomv.hidden{display:none}
+.bvtabs{display:flex;align-items:center;gap:2px;padding:3px 8px;background:var(--chrome);border-bottom:1px solid var(--bd);flex-shrink:0}
+.bvtabs button{padding:4px 10px;border-radius:4px;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.bvtabs button[aria-selected="true"]{background:var(--bg);color:var(--bright);box-shadow:inset 0 2px 0 var(--acc)}
+.bvtabs .right{margin-left:auto;display:flex;gap:3px;color:var(--dim)}
+.bvbody{flex:1;overflow:auto;padding:8px 12px;min-height:0}
+.bvbody .cmdline{color:var(--dim);font-family:var(--mono);font-size:10.5px;margin-bottom:6px;
+  word-break:break-all;line-height:1.5}
+
+/* ===================== GUÍA ===================== */
+.guide{background:var(--chrome);border-top:1px solid var(--bd);flex-shrink:0}
+.gprog{height:2px;background:var(--bd);position:relative}
+.gprog i{position:absolute;inset:0 auto 0 0;background:var(--acc);transition:width .35s}
+.grow{display:flex;align-items:center;gap:13px;padding:9px 13px}
+.gav{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.gav .w{width:18px;height:18px;border-radius:50%;background:var(--acc);display:grid;place-items:center;
+  font-size:9px;color:var(--accTx);font-weight:800}
+.gav .w.talk{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(53,116,240,.55)}50%{box-shadow:0 0 0 6px rgba(53,116,240,0)}}
+.gav b{font-size:12px;color:var(--bright)}
+.gav span{font-size:11.5px;color:var(--dim)}
+.gtext{flex:1;min-width:0;font-size:13.5px;line-height:1.45;color:var(--bright);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gtext em{font-style:normal;color:var(--dim);font-size:12.5px}
+.gctl{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.nav{width:29px;height:29px;border-radius:6px;background:var(--chrome2);border:1px solid var(--bd);
+  display:grid;place-items:center;color:var(--tx)}
+.nav:hover{background:var(--hover)}
+.nav:disabled{opacity:.3;cursor:default}
+.gstep{font-family:var(--mono);font-size:11.5px;color:var(--dim);min-width:48px;text-align:center}
+.play{display:flex;align-items:center;gap:7px;background:var(--acc);color:var(--accTx);font-weight:600;
+  font-size:12.5px;padding:7px 15px;border-radius:7px;white-space:nowrap}
+.play:hover{filter:brightness(1.1)}
+.voicewrap{position:relative}
+.voicepop{position:absolute;bottom:38px;right:0;width:300px;background:var(--chrome);border:1px solid var(--bd2);
+  border-radius:9px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);display:none;z-index:30}
+.voicepop.on{display:block}
+.voicepop h4{margin:0 0 9px;font-size:12px;color:var(--bright);font-weight:650}
+.voicepop label{display:block;font-size:11px;color:var(--dim);margin:11px 0 4px}
+.voicepop select,.voicepop input[type=range]{width:100%}
+.voicepop select{background:var(--chrome2);border:1px solid var(--bd);border-radius:6px;padding:5px 7px;font-size:11.5px}
+.voicepop .val{float:right;font-family:var(--mono);color:var(--tx)}
+.voicepop .tip{margin:12px 0 0;font-size:10.5px;color:var(--dim);line-height:1.5}
+
+/* ===================== STATUS ===================== */
+.status{display:flex;align-items:center;gap:9px;height:22px;padding:0 11px;background:var(--chrome);
+  border-top:1px solid var(--bd);font-size:11px;color:var(--dim);flex-shrink:0;overflow:hidden;white-space:nowrap}
+.status .sep{opacity:.4}
+.status .right{margin-left:auto;display:flex;gap:11px;align-items:center}
+.status .ok{color:var(--okc)}
+
+/* ===================== TEMARIO ===================== */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.toc{position:fixed;top:0;left:0;bottom:0;width:400px;max-width:92vw;background:var(--chrome);
+  border-right:1px solid var(--bd);transform:translateX(-100%);transition:transform .22s cubic-bezier(.4,0,.2,1);
+  z-index:41;display:flex;flex-direction:column;box-shadow:4px 0 24px rgba(0,0,0,.3)}
+.toc.on{transform:none}
+.tochead{padding:15px 18px 12px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.tochead h2{margin:0 0 3px;font-size:15px;color:var(--bright);font-weight:650}
+.tochead p{margin:0;font-size:11.5px;color:var(--dim)}
+.tochead .bar{height:3px;background:var(--bd);border-radius:2px;margin-top:11px;overflow:hidden}
+.tochead .bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.toclist{flex:1;overflow:auto;padding:8px 0 22px}
+.chp{padding:12px 18px 3px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc);font-weight:700}
+.sec{padding:5px 18px 2px;font-size:12px;color:var(--dim);font-weight:600}
+.tstep{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:6px 18px 6px 30px;
+  font-size:12.5px;color:var(--tx);line-height:1.35}
+.tstep:hover{background:var(--hover)}
+.tstep.on{background:var(--sel);color:var(--bright)}
+.tstep .mk{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--bd2);flex-shrink:0;
+  display:grid;place-items:center;font-size:8px}
+.tstep.done .mk{background:var(--acc);border-color:var(--acc);color:var(--accTx)}
+.tstep.on .mk{border-color:var(--acc)}
+.tocfoot{padding:11px 18px;border-top:1px solid var(--bd);font-size:11px;color:var(--dim);flex-shrink:0}
+
+@media (max-width:1020px){ .wintitle{padding:0 70px} .runcfg{display:none} }
+@media (max-width:620px){
+  .gtext{display:none}
+  .grow{gap:8px;padding:8px 10px}
+  .gav span{display:none}
+  .play{padding:7px 11px}
+  .voicewrap{display:none}
+}
+@media (max-width:860px){
+  .pexp,.rail,.split{display:none}
+  .editorRow{flex-direction:column}
+  .side{width:100% !important;border-left:0;border-top:1px solid var(--bd);max-height:48%}
+  .gtext{font-size:12.5px}
+  .tutbar .unit{display:none}
+  .tcard{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="titlebar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <div class="wintitle" id="wintitle"></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="tb" title="Nuevo">✦</button>
+    <button class="tb" title="Guardar todo">▦</button>
+    <span class="dots"></span>
+    <button class="tb" title="Atrás" disabled>◀</button>
+    <button class="tb" title="Adelante" disabled>▶</button>
+    <span class="dots"></span>
+    <button class="tb" title="Buscar">⌕</button>
+    <button class="tb" title="Reemplazar">⇄</button>
+    <span class="dots"></span>
+    <button class="tb" title="Deshacer">↩</button>
+    <button class="tb" title="Rehacer">↪</button>
+    <span class="dots"></span>
+    <button class="tb" title="Reformatear código (Ctrl+Alt+L)">≡</button>
+    <button class="tb" title="Generate… (Alt+Insert)">✧</button>
+    <span class="runcfg"><span class="ic cls">C</span><span id="cfgName">Estaticos</span> ▾</span>
+    <button class="tb run" id="btnRun" title="Run (Shift+F10)">▶</button>
+    <button class="tb dbg" title="Debug (Shift+F9)">⏿</button>
+    <button class="tb stop" id="btnStop" title="Stop">■</button>
+    <span class="runpill" id="runpill"><i></i><span id="runlbl">detenida</span></span>
+    <div class="right"><button class="tb" id="btnBv" title="Ventana Run (Alt+4)">▤</button></div>
+  </div>
+
+  <div class="tutbar">
+    <button class="pill on" id="btnToc">☰ Temario</button>
+    <nav class="views" aria-label="Vista">
+      <button data-view="code">Código</button>
+      <button data-view="split" aria-pressed="true">Dividido</button>
+      <button data-view="col">Colección</button>
+      <button data-view="jer">Jerarquía</button>
+      <button data-view="teoria">Teoría</button>
+    </nav>
+    <div class="right">
+      <span class="unit"><b>Unidad 4</b> · estructuras de datos dinámicas</span>
+      <button class="pill" id="btnTheme" title="Cambiar tema">◐ <span id="themeLbl">Oscuro</span></button>
+    </div>
+  </div>
+
+  <div class="body">
+    <nav class="rail">
+      <button id="btnPexp" aria-pressed="true" title="Project (Alt+1)">▤</button>
+      <button title="Structure (Alt+7)">☰</button>
+      <button title="Search Everywhere (Shift Shift)">⌕</button>
+    </nav>
+
+    <aside class="pexp" id="pexp">
+      <div class="viewhead">
+        <span class="ttl">▤ Project</span>
+        <span class="tools"><span>⊟</span><span>⇄</span><span>▽</span><span>⋮</span></span>
+      </div>
+      <div class="tree" id="tree"></div>
+    </aside>
+    <div class="split" id="splitL"></div>
+
+    <div class="center">
+      <div class="editorRow">
+        <section class="editorCol" id="editorCol">
+          <div class="etabs" id="etabs"></div>
+          <div class="crumbs" id="crumbs"></div>
+          <div class="explorebar hidden" id="explorebar">
+            <span>🔍 Estás explorando el proyecto por tu cuenta.</span>
+            <button id="btnBackStep">Volver al paso</button>
+          </div>
+          <div class="code" id="code"></div>
+        </section>
+
+        <section class="teoria editorCol hidden" id="teoriaCol">
+          <div class="tcard" id="tcard"></div>
+        </section>
+
+        <div class="split" id="splitR"></div>
+
+        <aside class="side" id="side">
+          <div class="stabs" id="stabs"></div>
+          <div class="sbody" id="sbody"></div>
+        </aside>
+      </div>
+
+      <section class="bottomv hidden" id="bottomv">
+        <div class="bvtabs" id="bvtabs">
+          <button data-bv="console" aria-selected="true">▶ Run</button>
+          <button data-bv="problems">⚠ Problems</button>
+          <span class="right"><button class="tb" id="bvClose" title="Cerrar" style="width:20px;height:18px">×</button></span>
+        </div>
+        <div class="bvbody" id="bvbody"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="guide">
+    <div class="gprog"><i id="gbar" style="width:0%"></i></div>
+    <div class="grow">
+      <div class="gav"><span class="w" id="gwave">♪</span><b>Guía</b><span id="gsec"></span></div>
+      <div class="gtext" id="gtext"></div>
+      <div class="gctl">
+        <button class="nav" id="gPrev" title="Anterior (←)">‹</button>
+        <span class="gstep" id="gstep">1/1</span>
+        <button class="nav" id="gNext" title="Siguiente (→)">›</button>
+        <div class="voicewrap">
+          <button class="nav" id="gVoice" title="Ajustes de voz">⚙</button>
+          <div class="voicepop" id="voicepop">
+            <h4>Ajustes de voz</h4>
+            <label for="selVoice">Voz en español</label>
+            <select id="selVoice"></select>
+            <label for="selVoiceEn">Voz en inglés <span style="opacity:.7">(términos técnicos · se empareja sola)</span></label>
+            <select id="selVoiceEn"></select>
+            <label>Velocidad <span class="val" id="rateVal">0,90×</span></label>
+            <input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="0.90">
+            <label>Tono <span class="val" id="pitchVal">1,00</span></label>
+            <input type="range" id="pitch" min="0.8" max="1.3" step="0.05" value="1">
+            <p class="tip">La voz inglesa se elige sola para que se parezca a la española: misma familia y
+               mismo timbre. Las voces <b>Natural</b>, <b>Neural</b>, <b>Enhanced</b> o <b>Premium</b> suenan
+               mucho mejor que las básicas: en macOS se añaden desde Ajustes → Accesibilidad →
+               Contenido hablado → Voz del sistema → Gestionar voces.</p>
+          </div>
+        </div>
+        <button class="nav" id="gMute" title="Silenciar">🔊</button>
+        <button class="play" id="gPlay">▶ Narrar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status">
+    <span id="stProj">⚙ ud04-dinamicas</span><span class="sep">›</span><span id="stPath">com.ies.dinamicas</span>
+    <span class="sep">›</span><span id="stFile">Estaticos.java</span>
+    <div class="right">
+      <span id="stLine">1:1</span><span class="sep">|</span>
+      <span>LF</span><span class="sep">|</span>
+      <span>UTF-8</span><span class="sep">|</span>
+      <span>4 espacios</span><span class="sep">|</span>
+      <span class="ok">● JDK 21</span>
+    </div>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="toc" id="toc">
+  <div class="tochead">
+    <h2>Unidad 4 · Estructuras dinámicas</h2>
+    <p>Colecciones en Java · 1.º DAM / DAW · IntelliJ IDEA</p>
+    <div class="bar"><i id="tocbar" style="width:0%"></i></div>
+  </div>
+  <div class="toclist" id="toclist"></div>
+  <div class="tocfoot">← → entre pasos · espacio narra · T temario · Esc cierra</div>
+</aside>
+
+<script src="code.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="content.js?v=1"></script>
+<script>
+/* =================== GUION =================== */
+const STEPS = [];
+UNIT.forEach((ch,ci)=> ch.sections.forEach((se,si)=> se.steps.forEach((st,ti)=>{
+  STEPS.push(Object.assign({}, st, {ch:ch.title, sec:se.title, ci, si, ti}));
+})));
+
+const S = { i:0, view:"split", side:"teoria", bv:"console", bvOpen:false, theme:"dark",
+            muted:false, rate:.90, pitch:1,
+            seen:new Set([0]), explore:null, running:false, wSide:440 };
+
+/* =================== RESALTADO DE SINTAXIS =================== */
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const TOK_JAVA = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/|\*[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)')|(@[A-Za-z][\w.]*)|\b(package|import|public|private|protected|class|interface|extends|implements|return|if|else|new|this|static|final|void|boolean|int|long|float|double|char|byte|short|true|false|null|for|while|do|try|catch|finally|throw|throws|switch|case|break|continue|abstract|super|instanceof)\b|\b(String|Object|Integer|Double|Character|Boolean|Long|Float|Math|System|Arrays|Collections|Collection|List|ArrayList|LinkedList|Set|HashSet|LinkedHashSet|TreeSet|Map|HashMap|Entry|Iterator|ListIterator|Queue|Deque|Scanner|Pattern|Matcher|Date|Calendar|SimpleDateFormat|DecimalFormat|DecimalFormatSymbols|Locale|Number|Throwable|Exception|RuntimeException|ArithmeticException|NullPointerException|ParseException|IndexOutOfBoundsException|ConcurrentModificationException|Estaticos|Listas|Inventario|Notas|NotasMal|Fiesta|Mapas|Censo|Contador|Envoltorios|LeerEntero|Recorridos|Iteradores|ListIteradores|Excepciones|Fechas|Decimales|Regex|Override)\b|\b(\d+\.?\d*[LlFfDd]?)\b/g;
+
+function hl(line){
+  const R = new RegExp(TOK_JAVA.source,"g");
+  let out="", last=0, m;
+  while((m=R.exec(line))!==null){
+    out += esc(line.slice(last,m.index));
+    const cls = (m[1]||m[2]) ? "cm" : m[3] ? "st" : m[4] ? "an" : m[5] ? "kw" : m[6] ? "ty" : "nu";
+    out += '<span class="'+cls+'">'+esc(m[0])+'</span>';
+    last = m.index+m[0].length;
+  }
+  return out + esc(line.slice(last));
+}
+
+/* =================== ESTADO =================== */
+const step = () => STEPS[S.i];
+const curFile = () => S.explore ? S.explore : step().file;
+const curLines = () => S.explore ? [] : (step().lines||[]);
+
+/* =================== ÁRBOL DEL PROYECTO =================== */
+const ICONS = {J:["cls","C"], I:["int","I"]};
+function renderTree(){
+  const st = step();
+  const rows = TREES[st.tree ?? 0] || TREES[0];
+  const cur = curFile() ? CODE[curFile()] : null;
+  const on = n => cur && cur.name===n ? " on" : "";
+  let h = `<div class="tn" style="--ind:6px"><span class="caret">▾</span><span class="ic prj">P</span><b style="color:var(--bright)">ud04-dinamicas</b></div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▾</span><span class="ic src">S</span>src/main/java</div>`;
+  rows.forEach(r=>{
+    const parts = r.split("|");
+    h += `<div class="tn" style="--ind:34px"><span class="caret">▾</span><span class="ic pkg">P</span>${esc(parts[0])}</div>`;
+    parts.slice(1).forEach(f=>{
+      const [nm,k] = f.split(":"); const ic = ICONS[k]||ICONS.J;
+      h += `<div class="tn f${on(nm)}" style="--ind:50px" data-tfile="${esc(nm)}"><span class="caret"></span><span class="ic ${ic[0]}">${ic[1]}</span>${esc(nm)}</div>`;
+    });
+  });
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▸</span><span class="ic src">S</span>src/test/java</div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▸</span><span class="ic lib">L</span>External Libraries</div>`;
+  h += `<div class="tn" style="--ind:20px"><span class="caret">▸</span><span class="ic cfg">≡</span>.idea</div>`;
+  document.getElementById("tree").innerHTML = h;
+}
+
+/* =================== EDITOR =================== */
+function openTabs(){
+  const names = [];
+  if(S.explore) names.push({name:CODE[S.explore].name, id:S.explore});
+  for(let k=S.i; k>=0 && names.length<4; k--){
+    const f = STEPS[k].file; if(!f) continue;
+    const nm = CODE[f].name;
+    if(!names.some(x=>x.name===nm)) names.unshift({name:nm, id:f});
+  }
+  return names;
+}
+function iconFor(id){
+  const f = CODE[id];
+  return f.src.includes("interface ") ? ["int","I"] : ["cls","C"];
+}
+function renderEditor(){
+  const fid = curFile();
+  const f = fid ? CODE[fid] : null;
+  document.getElementById("etabs").innerHTML = openTabs().map(t=>{
+    const ic = iconFor(t.id);
+    return `<button class="etab" data-etab="${t.id}" aria-selected="${t.id===fid}">
+      <span class="ic ${ic[0]}">${ic[1]}</span>${esc(t.name)}<span class="x">×</span></button>`;
+  }).join("");
+  document.getElementById("explorebar").classList.toggle("hidden", !S.explore);
+
+  if(!f){
+    document.getElementById("code").innerHTML="";
+    document.getElementById("crumbs").innerHTML="";
+    document.getElementById("wintitle").innerHTML = `<span class="ws">~/IdeaProjects — </span><b>ud04-dinamicas</b>`;
+    return;
+  }
+  document.getElementById("crumbs").innerHTML =
+    `<span>⚙ ud04-dinamicas</span><i>›</i><span>src/main/java</span><i>›</i><span>${esc(f.path)}</span><i>›</i><span style="color:var(--tx)">${esc(f.name.replace(".java",""))}</span>`;
+
+  const lines = curLines();
+  document.getElementById("code").innerHTML = f.src.split("\n").map((ln,i)=>{
+    const n=i+1;
+    return `<div class="ln${lines.includes(n)?' on flash':''}" data-l="${n}">`+
+           `<span class="n">${n}</span><span class="c">${hl(ln)}</span></div>`;
+  }).join("");
+
+  document.getElementById("stFile").textContent = f.name;
+  document.getElementById("stPath").textContent = f.path;
+  document.getElementById("stLine").textContent = (lines[0]||1) + ":1";
+  document.getElementById("cfgName").textContent = f.src.includes("void main") ? f.name.replace(".java","") : "Estaticos";
+  document.getElementById("wintitle").innerHTML =
+    `<span class="ws">ud04-dinamicas — ${esc(f.path.replace(/\./g,"/"))}/</span><b>${esc(f.name)}</b>`;
+  if(!lines.length) document.getElementById("code").scrollTop = 0;
+}
+
+/* =================== PANEL DERECHO =================== */
+function sideTabs(){
+  const st = step(), t = [];
+  if(st.col)   t.push(["col","▦ Colección"]);
+  if(st.jer)   t.push(["jer","◫ Jerarquía"]);
+  if(st.tabla) t.push(["tabla","☰ "+(TABLAS[st.tabla]?.label||"Tabla")]);
+  if(st.log)   t.push(["console","▶ Run"]);
+  t.push(["teoria","📖 Explicación"]);
+  return t;
+}
+function askHTML(st){
+  if(!st.q) return "";
+  return `<div class="ask" id="askbox"><div class="lbl">Párate a pensar</div>
+    <p class="qq">${esc(st.q.q)}</p>
+    <button id="askBtn">Ver la respuesta</button>
+    <p class="aa">${esc(st.q.a)}</p></div>`;
+}
+function renderSide(){
+  const st = step();
+  const tabs = sideTabs();
+  if(!tabs.some(t=>t[0]===S.side)) S.side = tabs[0][0];
+  document.getElementById("stabs").innerHTML = tabs.map(t=>
+    `<button data-stab="${t[0]}" aria-selected="${t[0]===S.side}">${t[1]}</button>`).join("");
+
+  const b = document.getElementById("sbody");
+  if(S.side==="col")      b.innerHTML = colHTML(st);
+  else if(S.side==="jer") b.innerHTML = jerHTML(st);
+  else if(S.side==="tabla") b.innerHTML = tablaHTML(st);
+  else if(S.side==="console") b.innerHTML = consoleHTML(st);
+  else b.innerHTML = askHTML(st) + `<div class="tcard" style="padding:0;max-width:none;font-size:13px">${st.h||""}</div>`;
+}
+
+/* ---- colección ---- */
+const KIND = {array:"Array", list:"Lista", set:"Conjunto", map:"Mapa"};
+function flags(o){
+  return ["nuevo","cambia","dup","susp","vacio","rech"].filter(f=>o[f]).join(" ");
+}
+function colHTML(st){
+  const c = COL[st.col];
+  if(!c) return `<p class="hint">Este paso no dibuja ninguna colección.</p>`;
+
+  const n = c.kind==="map" ? (c.entries||[]).filter(e=>!e.rech).length
+                           : (c.items||[]).filter(i=>!i.rech && !i.vacio).length;
+  const head = `<div class="colhead"><span class="ty2">${esc(c.type)}</span>
+      <span class="nm">${esc(c.name)}</span>
+      <span class="cnt">${KIND[c.kind]} · ${n} elemento${n===1?"":"s"}</span></div>`;
+
+  let cuerpo;
+  if(c.kind==="map"){
+    cuerpo = `<div class="pairs">${(c.entries||[]).map(e=>
+      `<div class="pair ${flags(e)}"><span class="k">${esc(e.k)}</span>
+         <span class="ar">→</span><span class="v">${esc(e.v)}</span></div>`).join("")
+      || `<p class="hint">Mapa vacío.</p>`}</div>`;
+  } else if(c.kind==="set"){
+    cuerpo = `<div class="bag">${(c.items||[]).map(i=>
+      `<span class="chipv ${flags(i)}">${esc(i.v)}</span>`).join("")
+      || `<span style="color:var(--dim);font-style:italic;font-size:11.5px">Conjunto vacío.</span>`}</div>`;
+  } else {
+    let k = 0;
+    cuerpo = `<div class="cells">${(c.items||[]).map(i=>{
+      const ix = i.vacio ? "—" : (i.rech ? "✗" : k++);
+      return `<div class="cell ${flags(i)}"><div class="ix">${ix}</div><div class="vl">${esc(i.v)}</div></div>`;
+    }).join("") || `<p class="hint">La colección está vacía: size() vale 0.</p>`}</div>`;
+  }
+
+  return `<p class="hint">${esc(c.label)}</p>
+    <div class="colwrap">${head}${cuerpo}
+      ${c.note ? `<div class="colnote">${c.note}</div>` : ""}</div>`;
+}
+
+/* ---- jerarquía ---- */
+function jerHTML(st){
+  const j = JER[st.jer];
+  if(!j) return `<p class="hint">Este paso no tiene diagrama.</p>`;
+  const nodo = h => `<div class="nodo">
+      <div class="cab"><span class="tagn ${h.k||"i"}">${esc(h.n)}</span>
+        <span class="ds">${esc(h.d||"")}</span></div>
+      ${(h.impl||[]).length ? `<div class="impls">${h.impl.map(i=>
+        `<div class="impl"><span class="nm2">${esc(i.n)}</span><span class="ds">${esc(i.d||"")}</span></div>`
+      ).join("")}</div>` : ""}
+    </div>`;
+  return `<p class="hint">${esc(j.title)}</p>
+    <div class="jerwrap">
+      ${j.ramas.map(r=>`<div class="rama">
+        <div class="raiz"><span class="tagn ${r.raiz.k||"i"}">${esc(r.raiz.n)}</span>
+          <span class="nd" style="display:none"></span><span class="ds">${esc(r.raiz.d||"")}</span></div>
+        <div class="hijos">${r.hijos.map(nodo).join("")}</div></div>`).join("")}
+      ${j.note ? `<div class="jernote">${j.note}</div>` : ""}
+    </div>`;
+}
+
+/* ---- tablas ---- */
+function tablaHTML(st){
+  const t = TABLAS[st.tabla];
+  if(!t) return `<p class="hint">Este paso no tiene tabla.</p>`;
+  const cell = v => {
+    const s = String(v);
+    if(s==="Sí") return `<td class="si">Sí</td>`;
+    if(s==="No") return `<td class="no">No</td>`;
+    return `<td>${esc(s)}</td>`;
+  };
+  return `<p class="hint">${t.hint}</p>
+    <table class="grid"><thead><tr>${t.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${t.rows.map(r=>`<tr>${r.map(cell).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---- consola ---- */
+function consoleHTML(st){
+  const log = st.log || ["inf|Sin salida de consola en este paso."];
+  const body = log.map(l=>{
+    if(l==="") return "";
+    const i = l.indexOf("|");
+    const k = i<0?"":l.slice(0,i), tx = i<0?l:l.slice(i+1);
+    const known = {err:1,inf:1,warn:1,ok:1}[k];
+    const cls = known ? k : "";
+    const pre = {err:"ERROR  ",warn:"WARN   "}[k]||"";
+    return `<span class="${cls}">${pre}${esc(known?tx:l)}</span>`;
+  }).join("\n");
+  const main = (curFile() && CODE[curFile()].src.includes("void main"))
+      ? CODE[curFile()].path + "." + CODE[curFile()].name.replace(".java","")
+      : "com.ies.dinamicas.Estaticos";
+  return `<div class="cmdline">/usr/lib/jvm/jdk-21/bin/java -Dfile.encoding=UTF-8 -classpath ~/IdeaProjects/ud04-dinamicas/out/production/ud04-dinamicas ${esc(main)}</div>
+    <div class="console">${body}</div>`;
+}
+
+/* =================== VENTANA RUN =================== */
+function renderBottom(){
+  const st = step();
+  const bv = document.getElementById("bottomv");
+  bv.classList.toggle("hidden", !S.bvOpen);
+  if(!S.bvOpen) return;
+  document.querySelectorAll("#bvtabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.bv===S.bv));
+  const body = document.getElementById("bvbody");
+  if(S.bv==="console") body.innerHTML = consoleHTML(st);
+  else {
+    const errs = (st.log||[]).filter(l=>l.startsWith("err|"));
+    body.innerHTML = errs.length
+      ? `<div class="console">${errs.map(l=>`<span class="err">✖ ${esc(l.slice(4))}</span>`).join("\n")}</div>`
+      : `<div class="console"><span class="inf">0 errores, 0 avisos.</span></div>`;
+  }
+}
+
+/* =================== VISTA =================== */
+function renderView(){
+  const st = step(), v = S.view, hasFile = !!curFile();
+  const showEditor = (v==="code"||v==="split") && hasFile;
+  document.getElementById("editorCol").classList.toggle("hidden", !showEditor);
+  document.getElementById("teoriaCol").classList.toggle("hidden", v!=="teoria");
+  const side = document.getElementById("side");
+  const showSide = v!=="code" && v!=="teoria";
+  side.classList.toggle("hidden", !showSide);
+  side.classList.toggle("full", showSide && !showEditor);
+  document.getElementById("splitR").classList.toggle("hidden", !(showEditor && showSide));
+  if(showSide && showEditor) side.style.width = S.wSide+"px";
+  document.querySelectorAll('.views [data-view]').forEach(b=>
+    b.setAttribute("aria-pressed", b.dataset.view===v));
+  if(v==="teoria") document.getElementById("tcard").innerHTML =
+    `<div class="kicker">${esc(st.ch)} · ${esc(st.sec)}</div><h3>${esc(st.t)}</h3>${askHTML(st)}${st.h||""}`;
+}
+
+/* =================== GUÍA =================== */
+function renderGuide(){
+  const st = step();
+  document.getElementById("gsec").textContent = st.sec;
+  document.getElementById("gtext").innerHTML = `<b>${esc(st.t)}.</b> <em>${esc(st.n||"")}</em>`;
+  document.getElementById("gstep").textContent = (S.i+1)+"/"+STEPS.length;
+  document.getElementById("gPrev").disabled = S.i===0;
+  document.getElementById("gNext").disabled = S.i===STEPS.length-1;
+  document.getElementById("gbar").style.width = ((S.i+1)/STEPS.length*100).toFixed(1)+"%";
+  document.getElementById("tocbar").style.width = (S.seen.size/STEPS.length*100).toFixed(1)+"%";
+  const pill = document.getElementById("runpill");
+  pill.classList.toggle("up", S.running);
+  document.getElementById("runlbl").textContent = S.running ? "ejecutada" : "detenida";
+  document.getElementById("btnStop").disabled = !S.running;
+}
+function renderToc(){
+  let h="", lastCh=-1, lastSec=-1;
+  STEPS.forEach((st,i)=>{
+    if(st.ci!==lastCh){ h+=`<div class="chp">${esc(st.ch)}</div>`; lastCh=st.ci; lastSec=-1; }
+    if(st.si!==lastSec){ h+=`<div class="sec">${esc(st.sec)}</div>`; lastSec=st.si; }
+    h+=`<button class="tstep ${i===S.i?'on':''} ${S.seen.has(i)?'done':''}" data-go="${i}">
+          <span class="mk">${S.seen.has(i)?'✓':''}</span>${esc(st.t)}</button>`;
+  });
+  document.getElementById("toclist").innerHTML = h;
+}
+
+/* =================== VOZ =================== */
+const EN = {
+  "static":"static","final":"final","public":"public","private":"private","void":"void",
+  "class":"class","new":"new","null":"null","int":"int","double":"double","boolean":"boolean","char":"char",
+  "String":"string","Object":"object","Integer":"integer","Double":"double","Character":"character",
+  "ArrayList":"array list","LinkedList":"linked list","List":"list","Set":"set","HashSet":"hash set",
+  "LinkedHashSet":"linked hash set","TreeSet":"tree set","Map":"map","HashMap":"hash map",
+  "LinkedHashMap":"linked hash map","TreeMap":"tree map","Hashtable":"hash table",
+  "Collection":"collection","Collections":"collections","Queue":"queue","Deque":"deque",
+  "Iterator":"iterator","ListIterator":"list iterator","Entry":"entry","entrySet":"entry set",
+  "keySet":"key set","values":"values","containsKey":"contains key","getOrDefault":"get or default",
+  "hasNext":"has next","hasPrevious":"has previous","nextIndex":"next index","previousIndex":"previous index",
+  "indexOf":"index of","lastIndexOf":"last index of","toString":"to string","equals":"equals",
+  "hashCode":"hash code","isEmpty":"is empty","removeIf":"remove if","putIfAbsent":"put if absent",
+  "for-each":"for each","parseInt":"parse int","parseDouble":"parse double","valueOf":"value of",
+  "intValue":"int value","doubleValue":"double value","autoboxing":"autoboxing","unboxing":"unboxing",
+  "boxing":"boxing","wrapper":"wrapper","Wrapper":"wrapper","Scanner":"scanner",
+  "Pattern":"pattern","Matcher":"matcher","compile":"compile","matches":"matches","find":"find",
+  "group":"group","lookingAt":"looking at","Date":"date","Calendar":"calendar",
+  "SimpleDateFormat":"simple date format","DecimalFormat":"decimal format",
+  "DecimalFormatSymbols":"decimal format symbols","compareTo":"compare to","parse":"parse",
+  "format":"format","printf":"print f","Locale":"locale","Comparable":"comparable",
+  "try":"try","catch":"catch","finally":"finally","throws":"throws","throw":"throw",
+  "Throwable":"throwable","Exception":"exception","RuntimeException":"runtime exception",
+  "ArithmeticException":"arithmetic exception","NullPointerException":"null pointer exception",
+  "ParseException":"parse exception","IndexOutOfBoundsException":"index out of bounds exception",
+  "ConcurrentModificationException":"concurrent modification exception",
+  "NoSuchElementException":"no such element exception",
+  "ArrayIndexOutOfBoundsException":"array index out of bounds exception",
+  "checked":"checked","unchecked":"unchecked","IntelliJ":"intelli jay","JDK":"jay dee kay",
+  "Java Collection Framework":"java collection framework","FIFO":"fifo","LIFO":"lifo",
+  "Alt+Insert":"alt insert","Alt+Intro":"alt intro","regex":"regex","Override":"override"
+};
+const EN_KEYS = Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+const RE_SEG = new RegExp("@([A-Za-z][\\w.]*)|\\b(" + EN_KEYS.join("|") + ")\\b","g");
+const camel = w => w.replace(/\./g," ").replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase();
+
+function segments(text){
+  const out=[]; let last=0, m;
+  RE_SEG.lastIndex=0;
+  while((m=RE_SEG.exec(text))!==null){
+    if(m.index>last) out.push({t:text.slice(last,m.index), en:false});
+    const word = m[1] || m[2];
+    out.push({t: EN[word] || camel(word), en:true});
+    last = m.index+m[0].length;
+  }
+  if(last<text.length) out.push({t:text.slice(last), en:false});
+  const fine=[];
+  out.forEach(s=>{
+    if(s.en){ fine.push(s); return; }
+    s.t.split(/(?<=[.;:!?])\s+/).forEach(p=>{ if(p.trim()) fine.push({t:p, en:false}); });
+  });
+  return fine.filter(s=>/[\p{L}\p{N}]/u.test(s.t));
+}
+
+let voices=[], vEs=null, vEn=null, enManual=false, speaking=false, queue=[], qi=0, token=0;
+
+const MALE = /\b(jorge|diego|juan|carlos|enrique|pablo|alex|fred|tom|daniel|oliver|aaron|gordon|arthur|rishi|reed|eddy|guy|ryan|david|mark|christopher|male)\b/i;
+const PAIR = {
+  "mónica":"samantha", "monica":"samantha", "paulina":"samantha", "marisol":"samantha",
+  "soledad":"samantha", "isabela":"samantha", "esperanza":"samantha",
+  "elvira":"aria", "helena":"aria", "laura":"aria", "sabina":"aria", "dalia":"aria",
+  "jorge":"alex", "diego":"alex", "juan":"alex", "pablo":"guy", "enrique":"guy"
+};
+const ES_ORDER = ["mónica","monica","elvira","paulina","sabina","laura","helena","lucia","google español","google espanol"];
+const EN_ORDER = ["samantha","ava","allison","kate","serena","karen","aria","jenny","zira","google us english"];
+const QUALITY  = /natural|neural|enhanced|premium|siri/i;
+const vendorOf = n => n.includes("google") ? "google" : n.includes("microsoft") ? "microsoft" : "apple";
+
+function pickFrom(list, order){
+  for(const want of order){
+    const f = list.find(v=>v.name.toLowerCase().includes(want));
+    if(f) return f;
+  }
+  return list.find(v=>QUALITY.test(v.name)) || list[0] || null;
+}
+function matchEnglish(es, enList){
+  if(!enList.length) return null;
+  if(!es) return pickFrom(enList, EN_ORDER);
+  const n = es.name.toLowerCase();
+  for(const k in PAIR){
+    if(n.includes(k)){
+      const f = enList.find(v=>v.name.toLowerCase().includes(PAIR[k]));
+      if(f) return f;
+    }
+  }
+  const esMale = MALE.test(n), vend = vendorOf(n);
+  const sameVendor = enList.filter(v=>vendorOf(v.name.toLowerCase())===vend);
+  const pool = sameVendor.length ? sameVendor : enList;
+  const sameGender = pool.filter(v=>MALE.test(v.name.toLowerCase())===esMale);
+  const list = sameGender.length ? sameGender : pool;
+  const native = list.filter(v=>/en[-_](US|GB)/i.test(v.lang));
+  return pickFrom(native.length?native:list, EN_ORDER);
+}
+function pickVoices(){
+  voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []) || [];
+  const es = voices.filter(v=>/^es/i.test(v.lang));
+  const en = voices.filter(v=>/^en/i.test(v.lang));
+  if(!vEs){
+    const esES = es.filter(v=>/es[-_]ES/i.test(v.lang));
+    vEs = pickFrom(esES.length?esES:es, ES_ORDER);
+  }
+  if(!vEn || !enManual) vEn = matchEnglish(vEs, en) || vEn;
+  const fill = (sel, list, chosen) => {
+    sel.innerHTML = list.map(v=>`<option value="${esc(v.name)}"${chosen&&v.name===chosen.name?" selected":""}>${esc(v.name)} · ${esc(v.lang)}</option>`).join("")
+      || `<option>No hay voces disponibles</option>`;
+  };
+  fill(document.getElementById("selVoice"), es, vEs);
+  fill(document.getElementById("selVoiceEn"), en, vEn);
+}
+if(window.speechSynthesis){ pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+
+function speak(force){
+  if(!window.speechSynthesis) return;
+  stopSpeak();
+  if(S.muted && !force) return;
+  const st = step();
+  queue = segments(st.t + ". " + (st.n||""));
+  qi = 0; token++;
+  playNext(token);
+}
+function playNext(tk){
+  if(tk!==token || qi>=queue.length){ if(tk===token){ speaking=false; paintSpeak(); } return; }
+  const seg = queue[qi++];
+  const u = new SpeechSynthesisUtterance(seg.t);
+  if(seg.en){ u.lang="en-US"; if(vEn) u.voice=vEn; u.rate=S.rate*0.94; u.pitch=S.pitch; }
+  else      { u.lang="es-ES"; if(vEs) u.voice=vEs; u.rate=S.rate;      u.pitch=S.pitch; }
+  u.onstart = ()=>{ if(tk===token){ speaking=true; paintSpeak(); } };
+  u.onend   = ()=> playNext(tk);
+  u.onerror = ()=> playNext(tk);
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){
+  if(!window.speechSynthesis) return;
+  token++; queue=[]; qi=0;
+  speechSynthesis.cancel(); speaking=false; paintSpeak();
+}
+function paintSpeak(){
+  document.getElementById("gwave").classList.toggle("talk", speaking);
+  document.getElementById("gPlay").innerHTML = speaking ? "■ Parar" : "▶ Narrar";
+}
+
+/* =================== NAVEGACIÓN =================== */
+function scrollToLine(n, smooth){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const box = document.getElementById("code");
+    const el = document.querySelector('.ln[data-l="'+n+'"]');
+    if(!el || !box || box.offsetParent===null) return;
+    box.scrollTo({top: Math.max(0, el.offsetTop - box.clientHeight/2 + el.offsetHeight/2),
+                  behavior: smooth ? "smooth" : "auto"});
+  }));
+}
+function render(){
+  renderTree(); renderEditor(); renderSide(); renderBottom(); renderView(); renderGuide(); renderToc();
+  const l = curLines()[0];
+  if(l) scrollToLine(l, false);
+}
+function go(i, speakIt){
+  S.i = Math.max(0, Math.min(STEPS.length-1, i));
+  S.seen.add(S.i); S.explore = null;
+  const st = step();
+  S.view = st.view || "split";
+  if(st.run) S.running = true;
+  S.side = st.panel || (st.col?"col":st.jer?"jer":st.tabla?"tabla":st.log?"console":"teoria");
+  S.bvOpen = !!st.log && S.side !== "console";
+  if(st.log) S.bv = "console";
+  render();
+  if(speakIt!==false && !S.muted) speak(); else stopSpeak();
+}
+function openFile(id){
+  if(!id || !CODE[id]) return;
+  S.explore = (step().file === id) ? null : id;
+  if(S.view==="teoria") S.view="split";
+  render();
+}
+
+/* =================== DIVISORES =================== */
+function makeSplit(el, getEl, key, min, max, fromRight){
+  let startX=0, startW=0, target=null;
+  el.addEventListener("pointerdown", e=>{
+    target = getEl(); if(!target) return;
+    startX = e.clientX; startW = target.getBoundingClientRect().width;
+    el.classList.add("drag"); document.body.classList.add("resizing");
+    el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener("pointermove", e=>{
+    if(!target || !el.hasPointerCapture(e.pointerId)) return;
+    const d = fromRight ? (startX - e.clientX) : (e.clientX - startX);
+    const w = Math.max(min, Math.min(max(), startW + d));
+    target.style.width = w+"px"; if(key) S[key] = w;
+  });
+  const end = e=>{ if(!target) return; target=null; el.classList.remove("drag");
+    document.body.classList.remove("resizing"); try{el.releasePointerCapture(e.pointerId);}catch(_){} };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
+makeSplit(document.getElementById("splitL"), ()=>document.getElementById("pexp"), null,
+          150, ()=>Math.min(520, innerWidth*0.4), false);
+makeSplit(document.getElementById("splitR"), ()=>{
+  const s=document.getElementById("side"); return s.classList.contains("full")?null:s; }, "wSide",
+          300, ()=>Math.max(340, innerWidth*0.78), true);
+
+/* =================== TEMARIO =================== */
+function toggleToc(){
+  const on = document.getElementById("toc").classList.toggle("on");
+  document.getElementById("scrim").classList.toggle("on", on);
+  document.getElementById("btnToc").classList.toggle("on", on);
+  if(on) renderToc();
+}
+function closeToc(){
+  document.getElementById("toc").classList.remove("on");
+  document.getElementById("scrim").classList.remove("on");
+}
+
+/* =================== EVENTOS =================== */
+document.addEventListener("click", e=>{
+  const t = e.target;
+
+  if(t.closest("#askBtn")){ document.getElementById("askbox").classList.add("open"); return; }
+
+  const v = t.closest('.views [data-view]');
+  if(v){
+    S.view = v.dataset.view;
+    if(S.view==="col" && step().col) S.side="col";
+    if(S.view==="jer" && step().jer) S.side="jer";
+    renderView(); renderSide(); return;
+  }
+
+  const stab = t.closest("[data-stab]");
+  if(stab){ S.side = stab.dataset.stab; renderSide(); return; }
+
+  const bvt = t.closest("[data-bv]");
+  if(bvt){ S.bv = bvt.dataset.bv; renderBottom(); return; }
+
+  if(t.closest("#btnRun")){
+    S.running = true; S.bvOpen = true; S.bv = "console"; render(); return; }
+  if(t.closest("#btnStop")){ S.running = false; render(); return; }
+
+  const tf = t.closest("[data-tfile]");
+  if(tf){
+    const nm = tf.dataset.tfile;
+    for(let k=S.i;k>=0;k--) if(STEPS[k].file && CODE[STEPS[k].file].name===nm){ openFile(STEPS[k].file); return; }
+    openFile(BYNAME[nm]); return;
+  }
+  const et = t.closest("[data-etab]");
+  if(et){ openFile(et.dataset.etab); return; }
+  if(t.closest("#btnBackStep")){ S.explore=null; S.view=step().view||"split"; render(); return; }
+
+  const gostep = t.closest("[data-go]");
+  if(gostep){ closeToc(); go(+gostep.dataset.go); return; }
+
+  if(t.closest("#gNext")){ go(S.i+1); return; }
+  if(t.closest("#gPrev")){ go(S.i-1); return; }
+  if(t.closest("#gPlay")){ speaking ? stopSpeak() : speak(true); return; }
+  if(t.closest("#gVoice")){ document.getElementById("voicepop").classList.toggle("on"); return; }
+  if(!t.closest("#voicepop")) document.getElementById("voicepop").classList.remove("on");
+  if(t.closest("#gMute")){
+    S.muted = !S.muted;
+    document.getElementById("gMute").textContent = S.muted ? "🔇" : "🔊";
+    if(S.muted) stopSpeak();
+    return;
+  }
+  if(t.closest("#btnToc")){ toggleToc(); return; }
+  if(t.closest("#scrim")){ closeToc(); return; }
+  if(t.closest("#btnBv")){ S.bvOpen = !S.bvOpen; renderBottom(); return; }
+  if(t.closest("#bvClose")){ S.bvOpen = false; renderBottom(); return; }
+  if(t.closest("#btnPexp")){
+    const p = document.getElementById("pexp");
+    const hid = p.classList.toggle("hidden");
+    document.getElementById("splitL").classList.toggle("hidden", hid);
+    document.getElementById("btnPexp").setAttribute("aria-pressed", !hid);
+    return;
+  }
+  if(t.closest("#btnTheme")){
+    S.theme = S.theme==="dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = S.theme;
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", S.theme==="dark" ? "#2b2d30" : "#f7f8fa");
+    document.getElementById("themeLbl").textContent = S.theme==="dark" ? "Oscuro" : "Claro";
+    return;
+  }
+});
+
+document.getElementById("rate").addEventListener("input", e=>{
+  S.rate = parseFloat(e.target.value);
+  document.getElementById("rateVal").textContent = S.rate.toFixed(2).replace(".",",")+"×";
+});
+document.getElementById("pitch").addEventListener("input", e=>{
+  S.pitch = parseFloat(e.target.value);
+  document.getElementById("pitchVal").textContent = S.pitch.toFixed(2).replace(".",",");
+});
+document.getElementById("selVoice").addEventListener("change", e=>{
+  vEs = voices.find(v=>v.name===e.target.value) || vEs;
+  if(!enManual){
+    vEn = matchEnglish(vEs, voices.filter(v=>/^en/i.test(v.lang))) || vEn;
+    const sel = document.getElementById("selVoiceEn");
+    if(vEn) sel.value = vEn.name;
+  }
+});
+document.getElementById("selVoiceEn").addEventListener("change", e=>{
+  vEn = voices.find(v=>v.name===e.target.value) || vEn; enManual = true; });
+
+document.addEventListener("keydown", e=>{
+  if(/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); go(S.i+1); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); go(S.i-1); }
+  if(e.key===" "){ e.preventDefault(); speaking ? stopSpeak() : speak(true); }
+  if(e.key==="Escape"){ closeToc(); stopSpeak(); }
+  if(e.key==="t"||e.key==="T"){ toggleToc(); }
+});
+
+go(0, false);
+</script>
+</body>
+</html>

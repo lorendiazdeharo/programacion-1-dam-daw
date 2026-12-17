@@ -992,7 +992,7 @@ function go(i, speakIt){
   S.view = st.view || "split";
   if(st.run) S.running = true;
   S.side = st.panel || (st.mem?"mem":st.uml?"uml":st.tabla?"tabla":st.log?"console":"teoria");
-  S.bvOpen = !!st.log;
+  S.bvOpen = !!st.log && S.side !== "console";
   if(st.log) S.bv = "console";
   render();
   if(speakIt!==false && !S.muted) speak(); else stopSpeak();

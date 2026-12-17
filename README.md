@@ -13,7 +13,21 @@ a la derecha. No hay que instalar nada: todo funciona en el navegador.
 
 | Unidad | Título | Pasos | Enlace |
 |---|---|---|---|
+| 4 | Estructuras de datos dinámicas | 56 | [ud04/](ud04/) |
 | 5 | POO: clases y objetos | 60 | [ud05/](ud05/) |
+
+### Unidad 4 — Estructuras de datos dinámicas
+
+1. Introducción: los límites del array
+2. Colecciones: el Java Collection Framework
+3. Listas: `ArrayList` y `LinkedList`
+4. Conjuntos: `HashSet`, `LinkedHashSet`, `TreeSet`
+5. Mapas: `HashMap`
+6. Trabajando con colecciones: envoltorios, for-each e iteradores
+7. Anexos: excepciones, fechas, formato decimal y expresiones regulares
+
+Clases de ejemplo: inventario de una ferretería, gestor de notas, invitados a una fiesta,
+censo de población y contador de palabras.
 
 ### Unidad 5 — POO: clases y objetos
 
@@ -45,15 +59,21 @@ proyecto para explorarlo y alternar entre las vistas de código, memoria, diagra
 .
 ├── index.html          portada del curso
 ├── .nojekyll           evita el procesado de Jekyll en GitHub Pages
+├── ud04/
+│   ├── index.html      la interfaz del tutorial
+│   ├── code.js         el código fuente Java del proyecto
+│   ├── data.js         estados de las colecciones, jerarquías y tablas de consulta
+│   └── content.js      el guion: capítulos, secciones, pasos, narración y teoría
 └── ud05/
-    ├── index.html      la interfaz del tutorial
-    ├── code.js         el código fuente Java de cada fase del proyecto
+    ├── index.html
+    ├── code.js
     ├── data.js         estados de memoria, diagramas UML y tablas de consulta
-    └── content.js      el guion: capítulos, secciones, pasos, narración y teoría
+    └── content.js
 ```
 
-Para añadir una unidad nueva basta con duplicar la carpeta `ud05/` y reescribir
-`code.js`, `data.js` y `content.js`: la interfaz de `index.html` es genérica.
+Cada unidad es autónoma: su `index.html` trae la interfaz y los tres `.js` traen el contenido.
+Para añadir una unidad nueva basta con duplicar una carpeta y reescribir `code.js`, `data.js`
+y `content.js`, adaptando los paneles de `index.html` a lo que esa unidad necesite dibujar.
 
 ## Desarrollo local
 
@@ -67,7 +87,9 @@ y abrir `http://localhost:8000`.
 
 ## Créditos
 
-Elaborado a partir de los apuntes *Unidad 5 - POO Clases y Objetos* (v1.0.1) y complementado con:
+Elaborado a partir de los apuntes del módulo (*Unidad 4 - Estructura de datos dinámicas* v1.0.4
+y *Unidad 5 - POO Clases y Objetos* v1.0.1) y complementado con:
 
+- <https://jmabadlopez.github.io/programacion/unidades/ud04/>
 - <https://jmabadlopez.github.io/programacion/unidades/ud05/>
 - <https://prg-eljust.github.io/prg/> (unidades PRG08 y PRG09)
