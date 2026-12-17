@@ -326,8 +326,8 @@ List&lt;String&gt; sinRepes = new ArrayList&lt;&gt;(new HashSet&lt;&gt;(conRepes
 s.add(new Persona("Ana"));
 s.add(new Persona("Ana"));
 System.out.println(s.size());   // 2, no 1</pre>
-         <p>Para Java son dos objetos distintos, aunque contengan lo mismo. Es el mismo problema de <code>==</code> frente a <code>equals</code> que verás en la unidad siguiente, y afecta igual a <code>contains</code>, <code>remove</code> y <code>indexOf</code> en las listas.</p>
-         <p class="note">La solución llega en la unidad 5: sobrescribir <code>equals()</code> y <code>hashCode()</code>. IntelliJ los genera con <b>Alt+Insert</b>. Apúntalo, porque cuando te pase, el síntoma es desconcertante: una colección que «no encuentra» algo que claramente está dentro.</p>` }
+         <p>Para Java son dos objetos distintos, aunque contengan lo mismo. Es el mismo problema de <code>==</code> frente a <code>equals</code> que verás en la <b>unidad 5</b>, y afecta igual a <code>contains</code>, <code>remove</code> y <code>indexOf</code> en las listas.</p>
+         <p class="note">La solución llega en la <b>unidad 6</b>: sobrescribir <code>equals()</code> y <code>hashCode()</code>. IntelliJ los genera con <b>Alt+Insert</b>. Apúntalo, porque cuando te pase, el síntoma es desconcertante: una colección que «no encuentra» algo que claramente está dentro. Hasta entonces, para localizar un objeto en una colección se recorre comparando un atributo a mano, que es lo que harás en la unidad 5.</p>` }
   ]}
 ]},
 
@@ -784,7 +784,8 @@ if (m.matches()) { ... }</pre>
            <li>Esperar que un <code>HashMap</code> o un <code>HashSet</code> respeten el orden en que metiste las cosas.</li>
          </ol>
          <h4>Qué viene después</h4>
-         <p>En todos los ejemplos de esta unidad has guardado cadenas y números. En la <b>unidad 5</b> aprenderás a escribir tus propias clases, y entonces estas mismas colecciones pasarán a guardar <code>Libro</code>, <code>Coche</code> o <code>Empleado</code>. Ahí descubrirás por qué hemos insistido tanto en <code>equals</code> y <code>hashCode</code>.</p>
+         <p>En todos los ejemplos de esta unidad has guardado cadenas y números. En la <b>unidad 5</b> aprenderás a escribir tus propias clases, y entonces estas mismas colecciones pasarán a guardar <code>Libro</code>, <code>Producto</code> o <code>Empleado</code>. Allí buscarás dentro de la colección <b>recorriéndola y comparando un atributo a mano</b>, que es lo que se puede hacer con lo que sabes.</p>
+         <p>Y en la <b>unidad 6</b> llegan <code>equals</code> y <code>hashCode</code>: los dos métodos que le enseñan a la colección cuándo dos objetos tuyos son «el mismo», y que hacen que <code>contains</code>, <code>indexOf</code> y <code>remove</code> funcionen por contenido. Ahí verás por qué hemos insistido tanto en ellos.</p>
          <p class="note">Antes de pasar de pantalla, escribe un programa pequeño con un menú que mantenga una lista de cadenas: añadir, listar, buscar, borrar y vaciar. Es el esqueleto exacto que te van a pedir en los ejercicios de la unidad siguiente, pero sin la parte de las clases.</p>` }
   ]}
 ]}

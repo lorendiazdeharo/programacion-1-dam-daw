@@ -402,7 +402,7 @@ System.out.printf("p1.x: %d%n", p1.obtenerX());</pre>
            <li><code>Puntos creados: 2</code> → el contador estático solo se incrementó dos veces, porque solo hubo dos llamadas a <code>new</code>.</li>
          </ul>
          <p class="warn">Esto explica el error típico con cadenas: <code>cad1 == cad2</code> puede dar <code>false</code> aunque las dos contengan <code>"hola"</code>. Para comparar contenidos se usa <code>equals()</code>, nunca <code>==</code>.</p>
-         <p class="note">Sobrescribir <code>equals()</code> (y con él <code>hashCode()</code>) en tus propias clases es el paso natural que viene después de esta unidad. IntelliJ los genera con Alt+Insert → <i>equals() and hashCode()</i>.</p>` }
+         <p class="note">Sobrescribir <code>equals()</code> —y con él <code>hashCode()</code>— en tus propias clases llega en la <b>unidad 6</b>. Hasta entonces, cuando necesites saber si dos objetos tuyos representan lo mismo, lo compararás tú: un <code>if</code> sobre el atributo que los identifica.</p>` }
   ]},
 
   { id:"s33", title:"El ejercicio del rectángulo", steps:[
@@ -507,7 +507,7 @@ System.out.printf("p1.x: %d%n", p1.obtenerX());</pre>
            <li>Elige <b>Getter and Setter</b> (o solo uno de los dos).</li>
            <li>Selecciona los atributos con Ctrl+clic y acepta.</li>
          </ol>
-         <p>Del mismo menú salen también el <b>Constructor</b>, <code>toString()</code>, y <code>equals()</code> y <code>hashCode()</code>. Lo usaremos en el apartado siguiente.</p>
+         <p>Del mismo menú salen también el <b>Constructor</b> y <code>toString()</code>, que usaremos en el apartado siguiente. Y <code>equals()</code> y <code>hashCode()</code>, que aparecen ahí pero que no tocaremos todavía: son de la <b>unidad 6</b>.</p>
          <p class="warn">Que el IDE los genere no significa que haya que generarlos <b>todos</b>. Un <i>setter</i> público para cada atributo privado deja la clase tan abierta como si los atributos fueran públicos: has escrito más código para no ganar nada. Genera solo los que la clase necesita ofrecer.</p>
          <p class="note">Atajo útil mientras escribes: si has puesto los atributos públicos y quieres encapsularlos de golpe, Refactor → <b>Encapsulate Fields…</b> los hace privados, genera la pareja de métodos y cambia todas las llamadas del proyecto.</p>` },
 
@@ -930,9 +930,27 @@ if (p != null) {
     p.establecerPrecio(nuevoPrecio);   // la lista ya lo ve cambiado
 }</pre>
          <h4>Eliminar</h4>
-         <p><code>lista.remove(objeto)</code> necesita saber cuándo dos productos son «el mismo», y eso es <code>equals</code>. Mientras no lo escribas, lo seguro es borrar el objeto que te devolvió la búsqueda, que es literalmente el mismo:</p>
+         <p>Aquí no hay atajo: el borrado por identificador se hace <b>a mano</b>, recorriendo la lista hasta encontrar el elemento y eliminándolo después. Es la misma búsqueda de antes, usada para borrar.</p>
+         <p>La forma más directa es reaprovechar lo que ya devolvió la búsqueda:</p>
          <pre class="mini">Producto p = buscarPorCodigo(lista, codigo);
-if (p != null) lista.remove(p);</pre>
+if (p != null) {
+    lista.remove(p);        // borra ESE objeto, el que está en la lista
+} else {
+    System.out.println("No existe ese código");
+}</pre>
+         <p>Funciona aunque todavía no hayas escrito <code>equals</code>, y conviene entender por qué: <code>remove(Object)</code> recorre la lista comparando con <code>equals</code>, y el <code>equals</code> heredado de <code>Object</code> compara <b>referencias</b>. Como <code>p</code> es literalmente el mismo objeto que está dentro, la comparación acierta. Lo que <b>no</b> funcionaría es construir uno nuevo con los mismos datos y pedir que lo borre:</p>
+         <pre class="mini">lista.remove(new Producto("A-215", "Juego de brocas"));   // no borra nada</pre>
+         <p>La otra forma es buscar la <b>posición</b> en lugar del objeto y borrar por índice:</p>
+         <pre class="mini">int pos = -1;
+for (int i = 0; i &lt; lista.size(); i++) {
+    if (lista.get(i).obtenerCodigo().equals(codigo)) {
+        pos = i;
+        break;                      // encontrado: no hace falta seguir
+    }
+}
+if (pos != -1) lista.remove(pos);   // remove(int): borra esa posición</pre>
+         <p class="warn">Lo que no puedes hacer es borrar <b>dentro</b> de un <code>for-each</code> que esté recorriendo la lista: salta <code>ConcurrentModificationException</code>, como viste en la unidad 4. O guardas lo encontrado y borras al salir del bucle, o borras con <code>it.remove()</code> de un <code>Iterator</code>.</p>
+         <p class="note">Y si tienes que borrar <b>todos</b> los que cumplan algo —todos los empleados de un puesto, por ejemplo—, el <code>Iterator</code> es el camino: un solo recorrido, borrando sobre la marcha.</p>
          <h4>Acumular y buscar el máximo</h4>
          <p>Un recorrido, una variable acumuladora y nada más. Para el máximo, empieza por el primero y ve comparando; cuidado con la lista vacía.</p>
          <pre class="mini">double total = 0;
@@ -1222,8 +1240,8 @@ do {
            <li>Usar el operador punto sobre una referencia que vale <code>null</code>.</li>
          </ol>
          <h4>Qué viene después</h4>
-         <p>Los métodos heredados de <code>Object</code> (<code>toString</code>, <code>equals</code>, <code>hashCode</code>), las <b>colecciones</b> de objetos (<code>ArrayList</code>), y después <b>herencia</b>, <b>polimorfismo</b> e <b>interfaces</b>, que son los otros dos pilares de la orientación a objetos.</p>
-         <p class="note">Si has llegado hasta aquí leyendo pero sin tocar el teclado, vuelve al momento de práctica y escribe la clase <code>Coche</code>. Esta unidad no se aprende leyendo.</p>` }
+         <p>En la <b>unidad 6</b>, los métodos heredados de <code>Object</code> que aquí hemos dejado pendientes: <code>equals()</code> y <code>hashCode()</code>. Son los que le enseñan a una colección cuándo dos objetos tuyos son «el mismo», y con ellos <code>contains</code>, <code>indexOf</code> y <code>remove</code> empiezan a funcionar por contenido en lugar de por referencia; también los necesitan <code>HashSet</code> y las claves de un <code>HashMap</code>. Después llegan <b>herencia</b>, <b>polimorfismo</b> e <b>interfaces</b>, que son los otros pilares de la orientación a objetos.</p>
+         <p class="note">Si has llegado hasta aquí leyendo pero sin tocar el teclado, vuelve al momento de práctica y escribe la clase <code>Bicicleta</code>. Esta unidad no se aprende leyendo.</p>` }
   ]}
 ]}
 
