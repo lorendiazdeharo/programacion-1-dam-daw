@@ -127,7 +127,31 @@ window.COL = {
    label:"Contando las palabras de «rojo verde azul rojo azul rojo»",
    note:"El patrón <code>put(x, getOrDefault(x, 0) + 1)</code> es el que vas a escribir más veces en tu vida con mapas.",
    entries:[{k:"\"rojo\"", v:"3"},{k:"\"verde\"", v:"1"},{k:"\"azul\"", v:"2"}]
- }
+ },
+ "par_ciudades": { kind:"list", type:"ArrayList<String>", name:"ciudades",
+   label:"alta(\"Sagunto\", 66000); alta(\"Valencia\", 800000); alta(\"Teruel\", 35000);",
+   note:"Esta es <b>una</b> de las dos listas. Por sí sola no dice nada de la población: ese dato está en la lista gemela, en la misma posición.",
+   items:[{v:"\"Sagunto\""},{v:"\"Valencia\""},{v:"\"Teruel\""}] },
+
+ "par_habitantes": { kind:"list", type:"ArrayList<Integer>", name:"habitantes",
+   label:"La lista gemela, con los mismos índices",
+   note:"La posición <b>1</b> de esta lista es la población de la ciudad que está en la posición <b>1</b> de la otra. Esa correspondencia no la vigila Java: la vigilas tú.",
+   items:[{v:"66000"},{v:"800000"},{v:"35000"}] },
+
+ "par_rota": { kind:"list", type:"ArrayList<String>", name:"ciudades",
+   label:"ciudades.remove(0);   // y nos olvidamos de habitantes",
+   note:"Ciudades tiene ahora 2 elementos y habitantes sigue teniendo 3. A partir de aquí <b>todos los pares están desplazados</b> y el programa no da ningún error.",
+   items:[{v:"\"Valencia\""},{v:"\"Teruel\""}] },
+
+ "par_mapa_t": { kind:"map", type:"HashMap<Integer,String>", name:"titulos",
+   label:"Primer mapa: la clave es el identificador",
+   note:"Aquí la correspondencia no es la posición, es la <b>clave</b>. Y una clave no se desplaza cuando borras otra pareja.",
+   entries:[{k:"101",v:"\"El Quijote\""},{k:"102",v:"\"Antología\""},{k:"103",v:"\"Rayuela\""}] },
+
+ "par_mapa_g": { kind:"map", type:"HashMap<Integer,String>", name:"generos",
+   label:"Segundo mapa: las mismas claves",
+   note:"Para saberlo todo de un libro consultas los dos mapas con la misma clave. Es la versión robusta de las listas paralelas.",
+   entries:[{k:"101",v:"\"Novela\""},{k:"102",v:"\"Poesía\""},{k:"103",v:"\"Novela\""}] }
 };
 
 /* ---------- La jerarquía del Java Collection Framework ---------- */
@@ -274,6 +298,7 @@ window.TABLAS = {
    rows:[["Dirección","Solo hacia delante.","Hacia delante y hacia atrás."],
          ["Añadir","No puede añadir elementos.","Puede añadir elementos con add()."],
          ["Modificar","No puede modificar elementos.","Puede modificarlos con set()."],
+         ["Eliminar","Sí puede, con remove().","También, con remove()."],
          ["Recorre","Map, List y Set.","Solo objetos de tipo List."],
          ["Índice","No tiene método para obtener el índice.","nextIndex() y previousIndex()."]]
  },
@@ -368,5 +393,60 @@ window.TABLAS = {
          ["m.start()  m.end()","Posición inicial y final de la coincidencia encontrada."],
          ["m.group(n)","El texto del grupo n. El grupo 0 es la coincidencia entera; el primer paréntesis es el 1."],
          ["m.reset()","Vuelve a empezar desde la primera coincidencia."]]
- }
+ },
+ "collections": { label:"La caja de herramientas: java.util.Collections",
+   hint:"Son métodos <b>estáticos</b>: se llaman sobre la clase, no sobre la lista. Casi todos modifican la lista que les pasas; no devuelven una nueva.",
+   cols:["Método","Qué hace","Ejemplo"],
+   rows:[
+     ["sort(lista)","Ordena de menor a mayor.","Collections.sort(l);"],
+     ["reverse(lista)","Le da la vuelta al orden actual.","Collections.reverse(l);"],
+     ["shuffle(lista)","Baraja al azar.","Collections.shuffle(l);"],
+     ["swap(lista, i, j)","Intercambia dos posiciones.","Collections.swap(l, 0, 4);"],
+     ["min / max(lista)","Devuelve el menor o el mayor.","Collections.max(l);"],
+     ["frequency(lista, x)","Cuenta cuántas veces aparece x.","Collections.frequency(l, \"C\");"],
+     ["binarySearch(lista, x)","Posición de x. Exige la lista ORDENADA.","Collections.binarySearch(l, \"Go\");"],
+     ["addAll(lista, a, b, c)","Añade varios elementos de golpe.","Collections.addAll(l, \"a\", \"b\");"],
+     ["nCopies(n, x)","Lista nueva con x repetido n veces.","Collections.nCopies(3, \"-\");"],
+     ["unmodifiableList(l)","Una vista de solo lectura.","Collections.unmodifiableList(l);"]] },
+
+ "opslista": { label:"Operaciones sobre un ArrayList completo",
+   hint:"Cada fila es una operación que no actúa sobre un elemento suelto, sino sobre la lista entera.",
+   cols:["Quiero…","Con qué"],
+   rows:[
+     ["Ordenarla","Collections.sort(lista)"],
+     ["Invertirla","Collections.reverse(lista)"],
+     ["Mezclarla","Collections.shuffle(lista)"],
+     ["Intercambiar dos elementos","Collections.swap(lista, i, j)"],
+     ["Copiarla en otra","new ArrayList<>(lista) — constructor copia"],
+     ["Clonarla","lista.clone(), que devuelve Object y hay que convertir; o el constructor copia"],
+     ["Unir dos listas","a.addAll(b)"],
+     ["Extraer una porción","lista.subList(desde, hasta) — hasta NO se incluye"],
+     ["Comparar dos listas","a.equals(b) — mismo contenido Y mismo orden"],
+     ["Vaciarla","lista.clear()"],
+     ["Saber si está vacía","lista.isEmpty()"]] },
+
+ "opsmapa": { label:"Operaciones sobre un HashMap completo",
+   hint:"Un mapa no tiene posiciones, así que todo gira alrededor de la <b>clave</b>; lo que va por valor obliga a recorrer.",
+   cols:["Quiero…","Con qué"],
+   rows:[
+     ["Saber si existe una clave","mapa.containsKey(k)"],
+     ["Saber si existe un valor","mapa.containsValue(v)"],
+     ["Todas las claves con cierto valor","Recorrer entrySet() comparando getValue()"],
+     ["Copiarlo en otro","new HashMap<>(mapa)"],
+     ["Unir dos mapas","a.putAll(b) — las claves repetidas se machacan"],
+     ["Comparar dos mapas","a.equals(b) — las parejas, sin importar el orden"],
+     ["Intercambiar los valores de dos claves","get, variable auxiliar y dos put"],
+     ["Invertir claves y valores","Recorrer entrySet() y hacer put(valor, clave)"],
+     ["Ordenarlo por clave","new TreeMap<>(mapa)"],
+     ["Extraer un trozo","TreeMap: headMap, tailMap o subMap"],
+     ["Vaciarlo / saber si está vacío","mapa.clear() · mapa.isEmpty()"]] },
+
+ "entrega4": { label:"Los boletines de la unidad",
+   hint:"Las técnicas de esta unidad están pensadas para resolverlos. El <b>enunciado manda</b>: lo que sigue es solo el mapa de qué usar en cada sitio.",
+   cols:["Boletín","Qué practica"],
+   rows:[
+     ["ArrayList · 18 ejercicios","Toda la tabla de operaciones sobre listas, una por ejercicio. La nota del boletín pide usar Iterator siempre que se pueda."],
+     ["HashMap · 17 ejercicios","Lo mismo con mapas: búsqueda por valor, inversión, TreeMap, submapa, unión y comparación."],
+     ["Obligatorios · 2 programas","Dos ArrayList paralelos y dos HashMap con la misma clave, cada uno con su menú. Piden modularizar: una opción, un método."],
+     ["Avanzados · 2 programas","Combinar una colección con una matriz (el climograma) y mantener dos listas paralelas de altas y bajas."]] }
 };

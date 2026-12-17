@@ -602,11 +602,350 @@ while (it.hasNext()) {
 /* =========================================================
    7. ANEXOS
    ========================================================= */
-{ id:"c7", title:"Anexos", sections:[
+/* ============================ 7. OPERACIONES DE BLOQUE ============================ */
+{ id:"c7", title:"7. Operaciones sobre la colección completa", sections:[
 
-  { id:"s71", title:"Anexo I · Excepciones", steps:[
+  { id:"s71", title:"La clase Collections", steps:[
 
-    { t:"Qué es una excepción", file:"Excepciones@0", lines:[7,8,10,12,14], view:"split", panel:"console", run:true, tree:6,
+    { t:"Un elemento o la colección entera", view:"split", panel:"tabla", tabla:"collections", tree:6,
+      n:"Hasta ahora has trabajado elemento a elemento. Hay otro grupo de operaciones que actúan sobre la colección completa, y casi todas viven en la clase Collections.",
+      h:`<p>Todo lo que has visto hasta aquí trabaja con <b>un</b> elemento: <code>add</code> mete uno, <code>get</code> saca uno, <code>remove</code> borra uno. Pero muchas veces lo que quieres es actuar sobre <b>la colección entera</b>: ordénamela, dale la vuelta, barájala, dime cuál es el mayor.</p>
+         <p>Esas operaciones no están en <code>ArrayList</code>: están en una clase aparte llamada <code>java.util.Collections</code>, en plural. Es una clase de <b>utilidades</b>, igual que <code>Math</code> o <code>Arrays</code>: no se instancia nunca, solo tiene métodos estáticos a los que les pasas la colección.</p>
+         <pre class="mini">Collections.sort(lenguajes);        // ✓ la clase, en plural
+lenguajes.sort();                  // ✗ no existe así</pre>
+         <p class="warn">No confundas <code>Collection</code> (singular, la <b>interfaz</b> de la que heredan List y Set) con <code>Collections</code> (plural, la <b>clase de utilidades</b>). Se parecen tanto que el autocompletado de IntelliJ te va a traicionar más de una vez.</p>` },
+
+    { t:"Reordenar: sort, reverse, swap y shuffle", file:"Operaciones", lines:[20,21,23,24,26,27,29,30], view:"split", panel:"console", tree:6,
+      n:"Las cuatro operaciones que cambian el orden de la lista. Fíjate en que ninguna devuelve nada: modifican la lista que les pasas.",
+      h:`<p>Las cuatro trabajan <b>sobre</b> la lista que reciben; no construyen una nueva. Por eso se llaman así, sin recoger nada en una variable.</p>
+         <ul>
+           <li><code>sort</code> — orden natural: alfabético en cadenas, de menor a mayor en números.</li>
+           <li><code>reverse</code> — le da la vuelta al orden <b>actual</b>. Ordenar y luego invertir te deja la lista ordenada al revés.</li>
+           <li><code>swap</code> — intercambia dos posiciones concretas. Parece poca cosa; en el capítulo siguiente verás que es la pieza clave.</li>
+           <li><code>shuffle</code> — baraja al azar, así que cada ejecución da un resultado distinto.</li>
+         </ul>
+         <p class="note">Para que <code>sort</code> funcione, los elementos tienen que saber compararse entre sí. Las cadenas y los envoltorios numéricos ya saben; para ordenar una lista de objetos tuyos hará falta <code>Comparable</code>, y eso llega en la unidad 6.</p>`,
+      log:["Original:    [Java, Python, C, Kotlin, Go]",
+           "Ordenada:    [C, Go, Java, Kotlin, Python]",
+           "Invertida:   [Python, Kotlin, Java, Go, C]",
+           "0 y 4:       [C, Kotlin, Java, Go, Python]",
+           "Barajada:    [Go, Python, Kotlin, C, Java]"] },
+
+    { t:"Consultar sin modificar", file:"Operaciones", lines:[34,35,36,37], view:"split", panel:"console", tree:6,
+      n:"min, max, frequency y binarySearch no tocan la lista: solo responden preguntas sobre ella.",
+      h:`<p>Este segundo grupo no cambia nada, solo informa.</p>
+         <ul>
+           <li><code>min</code> y <code>max</code> — el menor y el mayor según el orden natural.</li>
+           <li><code>frequency</code> — cuántas veces aparece un elemento. Útil justo donde <code>contains</code> se queda corto: te dice <i>cuántos</i>, no solo <i>si hay</i>.</li>
+           <li><code>binarySearch</code> — búsqueda dicotómica, mucho más rápida que recorrer.</li>
+         </ul>
+         <p class="warn"><code>binarySearch</code> solo funciona si la lista está <b>previamente ordenada</b>. Si la llamas sobre una lista desordenada no da error: devuelve un número sin sentido, que es mucho peor. Por eso en el ejemplo hay un <code>sort</code> justo antes.</p>
+         <p class="s">Si el elemento no está, <code>binarySearch</code> devuelve un negativo que codifica dónde habría que insertarlo.</p>`,
+      log:["Menor:       C",
+           "Mayor:       Python",
+           "¿Cuántos C?  1",
+           "Posición Go: 1"] },
+
+    { t:"subList: una ventana, no un recorte", file:"Operaciones", lines:[40,41], view:"split", panel:"console", tree:6,
+      n:"subList devuelve una porción de la lista, pero cuidado: no es una copia, es una vista sobre la original.",
+      h:`<p>Para quedarte con un trozo de la lista tienes <code>subList(desde, hasta)</code>. Como en casi todo Java, el primer índice <b>entra</b> y el segundo <b>no</b>: <code>subList(1, 3)</code> te da los elementos 1 y 2, dos elementos.</p>
+         <p class="warn">El detalle que sorprende a todo el mundo: <code>subList</code> <b>no copia nada</b>. Devuelve una <b>vista</b> conectada a la lista original. Si modificas la porción, estás modificando la lista grande; y si cambias el tamaño de la lista grande, la porción deja de funcionar y lanza una excepción.</p>
+         <pre class="mini">List&lt;String&gt; trozo = lista.subList(1, 3);   // vista
+trozo.set(0, "X");                           // ¡cambia también lista!
+
+List&lt;String&gt; copia = new ArrayList&lt;&gt;(lista.subList(1, 3));   // copia de verdad</pre>
+         <p>Si lo que quieres es un trozo independiente, envuelve la vista en un <code>ArrayList</code> nuevo, como en la segunda línea.</p>`,
+      log:["subList(1,3):[Go, Java]"] },
+
+    { t:"Copiar, unir y comparar", file:"Operaciones", lines:[44,45,46,50,51,52,55,56,57,58,61,62], view:"split", panel:"console", tree:6,
+      n:"Copiar una lista se hace con el constructor; unir, con addAll; comparar, con equals. Y equals en listas también mira el orden.",
+      h:`<div class="cols">
+           <div class="box"><h4>Copiar</h4>
+             <p>El <b>constructor copia</b>: <code>new ArrayList&lt;&gt;(otra)</code>. Crea una lista nueva con los mismos elementos.</p>
+             <p class="s">También existe <code>clone()</code>, pero devuelve <code>Object</code> y hay que convertir; el constructor es más limpio.</p></div>
+           <div class="box"><h4>Unir</h4>
+             <p><code>a.addAll(b)</code> añade al final de <b>a</b> todo lo que hay en <b>b</b>. Fíjate en que modifica <code>a</code>: si no quieres tocarla, copia primero.</p></div>
+         </div>
+         <p>Para comparar dos listas está <code>equals</code>, que devuelve <code>true</code> si tienen los mismos elementos <b>en el mismo orden</b>. Por eso en la ejecución, en cuanto le damos la vuelta a una de las dos, el resultado pasa a <code>false</code> aunque el contenido sea idéntico.</p>
+         <p class="warn">Aquí está la diferencia con los mapas y los conjuntos: en ellos <code>equals</code> <b>no mira el orden</b>, porque no tienen orden. En una lista, sí.</p>
+         <p class="note">Una copia de lista es <b>superficial</b>: duplica la lista, no los objetos que contiene. Las dos listas apuntan a los mismos objetos. Con cadenas y números da igual porque son inmutables, pero tenlo presente cuando guardes objetos tuyos.</p>`,
+      log:["Copia:       [C, Go, Java, Kotlin, Python, Rust]",
+           "Original:    [C, Go, Java, Kotlin, Python]",
+           "Unidas:      11 elementos",
+           "¿Iguales?    true",
+           "Tras girar:  false",
+           "¿Vacía?      true · size: 0"] },
+
+    { t:"Repaso: la lista entera de un vistazo", view:"split", panel:"tabla", tabla:"opslista", tree:6,
+      n:"Esta tabla es la chuleta: a la izquierda lo que quieres hacer, a la derecha con qué se hace.",
+      h:`<p>Guárdate esta tabla. Cada fila responde a una pregunta del tipo «¿y cómo hago para…?», que es exactamente como se plantean los ejercicios del boletín de <code>ArrayList</code>.</p>
+         <p>Tres cosas que conviene no mezclar:</p>
+         <ul>
+           <li>Lo que está en <code>Collections</code> (ordenar, invertir, mezclar, intercambiar) frente a lo que está en la propia lista (<code>addAll</code>, <code>subList</code>, <code>equals</code>, <code>clear</code>).</li>
+           <li><code>clear()</code> vacía la lista pero el objeto sigue existiendo; <code>lista = null</code> es otra cosa muy distinta.</li>
+           <li><code>isEmpty()</code> se lee mejor que <code>size() == 0</code>, y es lo que se espera que uses.</li>
+         </ul>`,
+      q:{q:"Si copias una lista con el constructor y luego ordenas la copia, ¿se ordena también la original?",
+         a:"No. El constructor copia crea una lista nueva con sus propias posiciones, así que ordenarla no afecta a la original. Sí serían los mismos objetos los que están dentro, pero ordenar solo cambia el orden de las referencias en la lista copia."} }
+  ]},
+
+  { id:"s72", title:"Lo mismo, con mapas", steps:[
+
+    { t:"Buscar por valor, no por clave", file:"OperacionesMapa", lines:[21,24,25,26,27], view:"split", panel:"console", tree:6,
+      n:"Un mapa está diseñado para buscar por clave. Buscar por valor es posible, pero cuesta: hay que recorrerlo entero.",
+      h:`<p>Toda la gracia de un mapa es encontrar por clave de forma inmediata. Buscar por <b>valor</b> va a contrapelo, y se nota:</p>
+         <ul>
+           <li><code>containsValue(v)</code> te dice <b>si</b> ese valor está en algún sitio, pero no en cuál. Y para averiguarlo recorre el mapa entero por dentro.</li>
+           <li>Si lo que quieres es <b>qué claves</b> tienen ese valor, no hay atajo: recorres <code>entrySet()</code> y vas comparando con <code>getValue()</code>.</li>
+         </ul>
+         <p>Y como varias claves pueden compartir valor, lo normal es que la respuesta sean <b>varias</b> claves, no una, igual que en el ejemplo con el 500.</p>
+         <p class="warn">Si comparas valores que son objetos (cadenas, por ejemplo) usa <code>equals</code>, no <code>==</code>. En el ejemplo funciona el <code>==</code> porque los enteros pequeños están cacheados por el autoboxing, pero es una trampa: con 500 ya no sería fiable. Lo correcto es <code>e.getValue().equals(500)</code>.</p>`,
+      log:["Original:  {tuercas=320, arandelas=500, tornillos=500}",
+           "¿Hay 320?  true",
+           "Con 500:   arandelas tornillos "] },
+
+    { t:"Copiar, unir, comparar e intercambiar", file:"OperacionesMapa", lines:[33,35,36,37,41,44,45,46,47], view:"split", panel:"console", tree:6,
+      n:"Las mismas cuatro operaciones que en las listas, con las diferencias propias de trabajar con claves.",
+      h:`<p>El esquema se repite, con matices:</p>
+         <ul>
+           <li><b>Copiar</b>: <code>new HashMap&lt;&gt;(otro)</code>, igual que en las listas.</li>
+           <li><b>Unir</b>: <code>a.putAll(b)</code>. Ojo, porque si una clave está en los dos mapas, <b>gana la de b</b> y la de a se pierde sin avisar.</li>
+           <li><b>Comparar</b>: <code>equals</code> compara las parejas clave-valor <b>sin mirar el orden</b>, porque un HashMap no tiene orden. Aquí sí que no hay sorpresas como en las listas.</li>
+           <li><b>Intercambiar los valores de dos claves</b>: no hay método. Es el intercambio clásico con variable auxiliar, pero con <code>get</code> y <code>put</code> en lugar de corchetes.</li>
+         </ul>
+         <pre class="mini">int aux = stock.get("tornillos");
+stock.put("tornillos", stock.get("tuercas"));
+stock.put("tuercas", aux);</pre>
+         <p class="note">Recuerda que <code>put</code> sobre una clave que ya existe <b>no añade</b>: sustituye. Eso es justo lo que hace que el intercambio funcione.</p>`,
+      log:["Copia:     {tuercas=320, arandelas=500, tornillos=500, clavos=1000}",
+           "Original:  {tuercas=320, arandelas=500, tornillos=500}",
+           "¿Iguales?  true",
+           "Cambiados: {tuercas=500, arandelas=500, tornillos=320}"] },
+
+    { t:"Invertir claves y valores", file:"OperacionesMapa", lines:[50,52,54], view:"split", panel:"console", tree:6,
+      n:"Darle la vuelta a un mapa es fácil de escribir, pero tiene una trampa que conviene ver en la ejecución.",
+      h:`<p>Invertir un mapa es construir uno nuevo donde el valor pasa a ser la clave. El bucle es de tres líneas:</p>
+         <pre class="mini">for (Map.Entry&lt;String, Integer&gt; e : stock.entrySet()) {
+    invertido.put(e.getValue(), e.getKey());
+}</pre>
+         <p class="warn">Mira bien la ejecución. El mapa de partida tiene <b>tres</b> parejas y el invertido solo <b>dos</b>. ¿Por qué? Porque dos claves distintas compartían el valor 500, y al invertir las dos quieren ser la clave 500: la segunda machaca a la primera.</p>
+         <p>Esto no es un fallo de Java, es una consecuencia de las reglas: los <b>valores pueden repetirse, las claves no</b>. Si al invertir hay valores duplicados, pierdes información.</p>
+         <p class="note">Fíjate también en que cambia el tipo: de <code>Map&lt;String, Integer&gt;</code> pasas a <code>Map&lt;Integer, String&gt;</code>. El mapa invertido es un objeto nuevo, con otro tipo.</p>`,
+      q:{q:"Si quisieras invertir el mapa sin perder parejas cuando hay valores repetidos, ¿qué tipo necesitaría el mapa invertido?",
+         a:"Uno en el que cada clave guarde varias cosas: un Map<Integer, List<String>>. En lugar de un put directo, para cada valor recuperas su lista (creándola la primera vez) y le añades la clave."},
+      log:["Invertido: {320=tornillos, 500=arandelas}"] },
+
+    { t:"TreeMap: el mapa que sí está ordenado", file:"OperacionesMapa", lines:[57,58,61,62,63], view:"split", panel:"console", tree:6,
+      n:"Para ordenar un mapa por clave no hay que ordenar nada: basta con volcarlo en un TreeMap.",
+      h:`<p>Un <code>HashMap</code> no tiene orden, y el que ves al imprimirlo es casualidad del cálculo interno. Cuando necesitas las claves ordenadas, la solución no es ordenar el HashMap, es <b>usar otra implementación</b>:</p>
+         <pre class="mini">Map&lt;String, Integer&gt; ordenado = new TreeMap&lt;&gt;(stock);</pre>
+         <p>Esa única línea construye un mapa nuevo con las mismas parejas, pero mantenidas en orden de clave. Es la respuesta al «ordena los registros por su identificador» que te vas a encontrar en los ejercicios.</p>
+         <p>Y por ser ordenado, un <code>TreeMap</code> sabe hacer cosas que un <code>HashMap</code> no puede:</p>
+         <ul>
+           <li><code>firstKey()</code> y <code>lastKey()</code> — la primera y la última clave.</li>
+           <li><code>headMap(k)</code> — las claves anteriores a k. <code>tailMap(k)</code> — de k en adelante. <code>subMap(a, b)</code> — las de en medio.</li>
+         </ul>
+         <p class="note">Mismo trato para los conjuntos: <code>TreeSet</code> es a <code>HashSet</code> lo que <code>TreeMap</code> a <code>HashMap</code>. A cambio de mantener el orden, las operaciones son algo más lentas; con los tamaños de clase no lo vas a notar.</p>`,
+      log:["Ordenado:  {arandelas=500, tornillos=320, tuercas=500}",
+           "Primera:   arandelas · última: tuercas",
+           "Submapa:   {arandelas=500}"] },
+
+    { t:"Repaso: el mapa entero de un vistazo", view:"split", panel:"tabla", tabla:"opsmapa", tree:6,
+      n:"La chuleta equivalente para mapas.",
+      h:`<p>La misma idea que la tabla de listas, adaptada a que aquí no hay posiciones.</p>
+         <p>Si tuvieras que quedarte con tres ideas de esta sección:</p>
+         <ul>
+           <li>Por <b>clave</b> todo es inmediato; por <b>valor</b> todo obliga a recorrer.</li>
+           <li><code>put</code> sobre una clave existente <b>sustituye</b>, y de ahí vienen tanto el truco del intercambio como el problema de la inversión.</li>
+           <li>Para tener orden no se ordena: se cambia de implementación a <code>TreeMap</code>.</li>
+         </ul>` }
+  ]}
+]},
+
+/* ============================ 8. ESTRUCTURAS PARALELAS ============================ */
+{ id:"c8", title:"8. Estructuras paralelas", sections:[
+
+  { id:"s81", title:"Dos listas, un solo índice", steps:[
+
+    { t:"El problema: un objeto que todavía no sabes crear", view:"teoria", tree:7,
+      n:"Muchas veces tienes que guardar dos datos de la misma cosa. Lo ideal sería una clase, pero esa herramienta llega en la unidad siguiente.",
+      h:`<p>Imagina que quieres guardar ciudades <b>con</b> su población. Son dos datos de una misma cosa, y lo natural sería una clase <code>Ciudad</code> con dos atributos. Pero las clases son el tema de la unidad 5, así que de momento hay que apañarse con lo que tienes.</p>
+         <p>La solución es usar <b>dos colecciones a la vez</b>, acordando que la posición de una se corresponde con la posición de la otra:</p>
+         <pre class="mini">List&lt;String&gt;  ciudades   = new ArrayList&lt;&gt;();
+List&lt;Integer&gt; habitantes = new ArrayList&lt;&gt;();</pre>
+         <table class="grid">
+           <tr><th>Índice</th><th>ciudades</th><th>habitantes</th></tr>
+           <tr><td>0</td><td>"Sagunto"</td><td>66000</td></tr>
+           <tr><td>1</td><td>"Valencia"</td><td>800000</td></tr>
+           <tr><td>2</td><td>"Teruel"</td><td>35000</td></tr>
+         </table>
+         <p>A eso se le llama <b>listas paralelas</b>. Funciona, se usa mucho, y tiene un problema serio que verás en dos pantallas.</p>
+         <p class="note">Que esto sea un apaño no significa que sea inútil: entender por qué las listas paralelas son frágiles es la mejor manera de entender para qué sirven las clases cuando lleguen.</p>` },
+
+    { t:"La primera lista", file:"Paralelas", lines:[19,20,21,22], view:"split", panel:"col", col:"par_ciudades", tree:7,
+      n:"Esta es la lista de ciudades. Por sí sola no dice nada de la población.",
+      h:`<p>El método <code>alta</code> es la pieza fundamental de todo programa con estructuras paralelas, y es casi trivial:</p>
+         <pre class="mini">public static void alta(String ciudad, int poblacion) {
+    ciudades.add(ciudad);
+    habitantes.add(poblacion);
+}</pre>
+         <p>Dos líneas, siempre juntas y siempre en el mismo orden. La regla de oro: <b>nunca se añade a una sola de las listas</b>. Si en todo el programa las altas pasan por este método, la correspondencia no se puede romper por un descuido.</p>
+         <p class="note">Esto ya es modularizar: no es trocear por trocear, es meter en un método aquello que siempre tiene que ocurrir junto, para no poder olvidarte de la mitad.</p>` },
+
+    { t:"La lista gemela", file:"Paralelas", lines:[38,39,40], view:"split", panel:"col", col:"par_habitantes", tree:7,
+      n:"Y esta es la segunda. El vínculo entre las dos es solo el índice: nada en el código lo declara.",
+      h:`<p>Aquí está lo delicado: el vínculo entre las dos listas <b>no existe en el código</b>. No hay ninguna declaración que diga «estas dos van juntas». Vive únicamente en tu cabeza y en el acuerdo de respetar siempre el índice.</p>
+         <p>De ahí salen dos consecuencias prácticas:</p>
+         <ul>
+           <li>Se busca en una lista y se usa el resultado en la otra. <code>indexOf</code> sobre <code>ciudades</code> te da la posición; con esa posición haces <code>get</code> en <code>habitantes</code>.</li>
+           <li>Conviene un método que compruebe el <b>invariante</b>: que las dos listas tienen el mismo tamaño. Es la red de seguridad.</li>
+         </ul>
+         <pre class="mini">public static int habitantesDe(String ciudad) {
+    int pos = buscar(ciudad);
+    return pos == -1 ? -1 : habitantes.get(pos);
+}</pre>
+         <p class="warn">Fíjate en el <code>pos == -1</code>. Si la ciudad no está, <code>indexOf</code> devuelve <code>-1</code>, y si le pasas ese <code>-1</code> a <code>get</code> te llevas una <code>IndexOutOfBoundsException</code>. Comprobarlo no es opcional.</p>`,
+      log:["---","0. Sagunto        66.000","1. Valencia      800.000","2. Teruel         35.000",
+           "Valencia está en la posición 1","Teruel tiene 35000 habitantes"] },
+
+    { t:"Lo que pasa cuando se te olvida la otra", file:"ParalelasMal", lines:[22,25,26,29], view:"split", panel:"col", col:"par_rota", tree:7,
+      n:"Este programa borra de una lista y no de la otra. No da ningún error, y ese es justamente el problema.",
+      h:`<p>Una sola línea mal puesta:</p>
+         <pre class="mini">ciudades.remove(0);   // y nos olvidamos de habitantes.remove(0)</pre>
+         <p>Mira la consola. El programa <b>no se rompe</b>. Imprime tan tranquilo que Valencia tiene 66.000 habitantes y Teruel 800.000, que es lo que le tocaba a Sagunto y a Valencia. Los datos están desplazados un puesto y nadie avisa.</p>
+         <p class="warn">Este es el fallo característico de las estructuras paralelas, y es peligroso precisamente porque <b>no lanza ninguna excepción</b>. Un error que revienta se arregla; un error que da resultados plausibles se queda meses en el programa.</p>
+         <p>Las dos defensas, las dos de diseño y no de código:</p>
+         <ul>
+           <li>Que todas las altas y bajas pasen por un método, nunca sueltas por el programa.</li>
+           <li>Un método <code>estanSincronizadas()</code> que compare los tamaños, para comprobarlo mientras depuras.</li>
+         </ul>`,
+      log:["Valencia: 66000","Teruel: 800000","ciudades: 2 · habitantes: 3"] },
+
+    { t:"La baja: buscar una vez, borrar dos", file:"Paralelas", lines:[44,45,46,50,51], view:"split", panel:"console", tree:7,
+      n:"Eliminar es el momento de más riesgo, y tiene además una trampa de sobrecarga con los enteros.",
+      h:`<p>Borrar correctamente son tres pasos: buscar la posición, comprobar que existe y borrar <b>la misma posición</b> en las dos listas.</p>
+         <pre class="mini">int pos = buscar(ciudad);
+if (pos == -1) { ... return; }
+ciudades.remove(pos);
+habitantes.remove(pos);</pre>
+         <p class="warn">Trampa clásica en <code>habitantes.remove(pos)</code>. En una <code>List&lt;Integer&gt;</code> conviven dos <code>remove</code> sobrecargados: <code>remove(int)</code> borra por <b>posición</b> y <code>remove(Object)</code> borra por <b>valor</b>. Como <code>pos</code> es un <code>int</code>, se elige la primera, que es la que queremos. Pero si escribieras <code>remove(Integer.valueOf(66000))</code> estarías borrando por valor. El mismo nombre, dos comportamientos.</p>
+         <p>Si el programa tiene que borrar <b>mientras recorre</b>, entonces nada de <code>remove</code> dentro de un <code>for</code>: ahí es donde entra el <code>Iterator</code> del capítulo 6, que es también lo que piden los boletines.</p>`,
+      log:["---","0. Sagunto        66.000","1. Teruel         35.000"] },
+
+    { t:"Ordenar sin romper la correspondencia", file:"Paralelas", lines:[64,65,66,70,71], view:"split", panel:"console", tree:7,
+      n:"Collections.sort no sirve aquí: ordenaría una lista y dejaría la otra como estaba. La clave es intercambiar siempre en las dos.",
+      h:`<p>Este es el punto difícil de verdad. <code>Collections.sort(habitantes)</code> ordena los números… y deja los nombres donde estaban. Resultado: las dos listas quedan desincronizadas del todo.</p>
+         <p>La solución pasa por un método que haga el intercambio <b>en las dos a la vez</b>:</p>
+         <pre class="mini">public static void intercambiar(int i, int j) {
+    Collections.swap(ciudades, i, j);
+    Collections.swap(habitantes, i, j);
+}</pre>
+         <p>Y con eso ya está resuelto el problema de fondo, porque <b>cualquier algoritmo de ordenación que conozcas sirve</b>: burbuja, selección, inserción. Todos funcionan comparando dos elementos y, si están en el orden equivocado, intercambiándolos. Lo único que cambia es que ahora cada intercambio mueve <b>dos</b> listas en lugar de una.</p>
+         <ul>
+           <li>Compara por la lista que marca el criterio (<code>habitantes</code> si ordenas por población).</li>
+           <li>Cuando toque intercambiar, llama a <code>intercambiar(i, j)</code> y no a <code>swap</code> suelto.</li>
+         </ul>
+         <p class="note">Hay otra vía: construir una lista de índices, ordenarla según el criterio y luego reconstruir. Es más eficiente, pero bastante más difícil de leer. Con los tamaños de clase, la burbuja con intercambio doble es la opción sensata.</p>`,
+      q:{q:"¿Por qué el intercambio tiene que hacerse en las dos listas y no basta con ordenar una y luego la otra?",
+         a:"Porque el dato que empareja los dos valores es la posición, no el valor en sí. Si ordenas cada lista por su cuenta, cada una encuentra su propio orden y las parejas se deshacen: la ciudad de la posición 0 ya no tiene por qué ser la dueña de la población de la posición 0."},
+      log:["---","0. Teruel         35.000","1. Sagunto        66.000","¿Siguen sincronizadas? true"] }
+  ]},
+
+  { id:"s82", title:"Mapas paralelos: la versión robusta", steps:[
+
+    { t:"Compartir la clave en vez de la posición", file:"ParalelasMapa", lines:[18,19,20,46,50,51], view:"split", panel:"col", col:"par_mapa_t", tree:7,
+      n:"Si en lugar de dos listas usas dos mapas con la misma clave, buena parte de la fragilidad desaparece.",
+      h:`<p>La misma idea, cambiando el pegamento: en vez de emparejar por <b>posición</b>, se empareja por <b>clave</b>.</p>
+         <pre class="mini">Map&lt;Integer, String&gt; titulos = new HashMap&lt;&gt;();
+Map&lt;Integer, String&gt; generos = new HashMap&lt;&gt;();</pre>
+         <p>Y eso arregla el problema grande, porque <b>una clave no se desplaza</b>. Si borras la pareja 102 de un mapa y te olvidas del otro, la 101 y la 103 siguen apuntando a lo correcto: el fallo afecta a un registro, no corrompe todos los demás.</p>
+         <p>En el alta merece la pena comprobar que la clave no existía:</p>
+         <pre class="mini">if (t.containsKey(id)) { ... return; }
+t.put(id, titulo);
+g.put(id, genero);</pre>
+         <p class="warn">Sin ese <code>containsKey</code>, un <code>put</code> con una clave repetida <b>machaca en silencio</b> el registro anterior. En un programa de altas eso es un alta que te come un dato.</p>` },
+
+    { t:"El segundo mapa y la búsqueda cruzada", file:"ParalelasMapa", lines:[25,26,27,28,38], view:"split", panel:"col", col:"par_mapa_g", tree:7,
+      n:"Con dos mapas, buscar por el dato del segundo y mostrar el del primero es el cruce típico.",
+      h:`<p>La consulta que se repite en todos los ejercicios de este tipo es: <i>dame los registros cuyo segundo dato valga tal</i>. Con dos mapas sale directa:</p>
+         <pre class="mini">for (Map.Entry&lt;Integer, String&gt; e : generos.entrySet()) {
+    if (e.getValue().equals("Poesía")) {
+        System.out.print(titulos.get(e.getKey()) + " ");
+    }
+}</pre>
+         <p>Se recorre el mapa donde está el criterio, y con la clave de cada coincidencia se consulta el otro mapa. Dos mapas, una sola clave.</p>
+         <p>Y como la clave es común, el invariante también es más fino que con las listas: en vez de comparar tamaños, puedes comparar los <b>conjuntos de claves</b>.</p>
+         <pre class="mini">titulos.keySet().equals(generos.keySet())</pre>
+         <p class="note">Ahí tienes juntas tres cosas de esta unidad: <code>keySet()</code> devuelve un <code>Set</code>, los <code>Set</code> no tienen orden, y <code>equals</code> entre conjuntos compara el contenido sin mirar el orden. Por eso funciona.</p>`,
+      log:["101 · El Quijote   Novela","102 · Antología    Poesía","103 · Rayuela      Novela",
+           "De poesía: Antología ","¿Sincronizados? true"] },
+
+    { t:"Mostrar ordenado por identificador", file:"ParalelasMapa", lines:[55,56], view:"split", panel:"console", tree:7,
+      n:"Y para listar ordenado por clave, ya sabes: TreeMap.",
+      h:`<p>Un <code>HashMap</code> saca las claves en el orden que le conviene. Para listar por identificador, el truco es el del capítulo anterior:</p>
+         <pre class="mini">for (Integer id : new TreeMap&lt;&gt;(titulos).keySet()) {
+    System.out.printf("%d · %-12s %s%n", id, titulos.get(id), generos.get(id));
+}</pre>
+         <p>El <code>TreeMap</code> no se guarda en ningún sitio: se usa solo para obtener las claves ordenadas, y con cada clave se consultan los dos mapas.</p>
+         <p>Fíjate también en el <code>printf</code>. <code>%-12s</code> reserva 12 caracteres alineando a la izquierda, que es lo que hace que las columnas queden rectas. Lo tienes al detalle en el anexo de formato.</p>
+         <p class="note">Si el programa tiene que mostrar ordenado <b>siempre</b>, lo lógico es declarar los mapas directamente como <code>TreeMap</code> y dejar de convertir. Convertir cada vez solo compensa si la mayoría de las operaciones son búsquedas por clave y el listado ordenado es ocasional.</p>`,
+      log:["Por ID: {101=El Quijote, 103=Rayuela}"] },
+
+    { t:"Una opción, un método", file:"MenuEsqueleto", lines:[18,19,20,21,22,23,24,25,26,27,28,29,30,31,33], view:"split", panel:"console", tree:7,
+      n:"El esqueleto de un programa con menú. Modularizar no es trocear por trocear: es que cada opción del menú sea un método.",
+      h:`<p>Los dos programas obligatorios piden explícitamente modularizar. Y modularizar aquí tiene una traducción muy concreta: <b>cada opción del menú llama a un método y nada más</b>. El <code>switch</code> reparte; el trabajo está en los métodos.</p>
+         <pre class="mini">case 1 -&gt; alta();
+case 2 -&gt; listar();
+case 3 -&gt; modificar();</pre>
+         <p>Si dentro de un <code>case</code> hay veinte líneas, es que falta un método. Aparte de las opciones, hay dos tipos de método que casi siempre merece la pena sacar:</p>
+         <ul>
+           <li><b>Entrada robusta</b>: un <code>leerEntero</code> que no se rompa si el usuario teclea letras. Mira cómo usa <code>hasNextInt()</code> antes de leer, y el <code>sc.nextLine()</code> que consume el salto de línea pendiente, origen del clásico «se me salta la lectura del nombre».</li>
+           <li><b>Comprobaciones repetidas</b>: un <code>hayDatos()</code> que avise si la colección está vacía. Lo vas a necesitar en casi todas las opciones.</li>
+         </ul>
+         <p class="note">Este esqueleto está a propósito con los cuerpos vacíos y un <code>TODO</code>. Cópialo, cámbiale las opciones por las que pida tu enunciado y ve rellenando de uno en uno: con cada método terminado tienes un programa que compila y se puede probar.</p>` }
+  ]}
+]},
+
+/* ============================ 9. LOS EJERCICIOS ============================ */
+{ id:"c9", title:"9. Los ejercicios de la unidad", sections:[
+  { id:"s91", title:"Qué se pide y con qué se hace", steps:[
+
+    { t:"Los cuatro boletines", view:"split", panel:"tabla", tabla:"entrega4", tree:8,
+      n:"Un mapa de qué técnica de la unidad toca en cada boletín. El enunciado manda: esto es solo la orientación.",
+      h:`<p>Los boletines de la unidad son cuatro y van de menos a más. Los dos primeros son de puntería: cada ejercicio practica <b>una</b> operación de las tablas del capítulo 7. Los dos últimos ya son programas completos, con menú, y ahí es donde entran las estructuras paralelas del capítulo 8.</p>
+         <p>Dos indicaciones que aparecen en los enunciados y conviene tomarse en serio:</p>
+         <ul>
+           <li><b>«Trata de utilizar siempre que puedas Iterator»</b>. No es un capricho: es la única forma correcta de eliminar mientras recorres, y es lo que te ahorra la <code>ConcurrentModificationException</code> del capítulo 6.</li>
+           <li><b>«Debes modularizar todo lo que puedas el programa»</b>. Una opción, un método, como en la pantalla anterior.</li>
+         </ul>
+         <p class="warn">Antes de escribir nada, decide <b>qué estructura</b> usas y por qué. La mitad de las dificultades de estos ejercicios vienen de elegir una lista donde pedía un mapa, o al revés. Vuelve a la tabla «Cómo elegir» del capítulo 2 si tienes dudas.</p>` },
+
+    { t:"Combinar una colección con una matriz", view:"teoria", tree:8,
+      n:"El boletín avanzado mezcla un ArrayList con una matriz de dos dimensiones. Son dos cosas de unidades distintas trabajando juntas.",
+      h:`<p>Uno de los ejercicios avanzados pide algo que no habías visto hasta ahora: usar a la vez una <b>colección</b> y una <b>matriz</b>. Los datos numéricos van en un <code>ArrayList&lt;Integer&gt;</code> y los nombres en una matriz <code>String[12][3]</code>, con una fila por mes y una columna por idioma.</p>
+         <p>No hay ninguna técnica nueva, solo hay que tener clara la correspondencia:</p>
+         <table class="grid">
+           <tr><th>Estructura</th><th>Qué guarda</th><th>Cómo se accede</th></tr>
+           <tr><td>ArrayList&lt;Integer&gt;</td><td>un valor por mes</td><td>lista.get(i)</td></tr>
+           <tr><td>String[12][3]</td><td>el nombre del mes i en el idioma j</td><td>meses[i][j]</td></tr>
+         </table>
+         <p>Es otra vez el emparejamiento por índice del capítulo 8: la fila <code>i</code> de la matriz describe el mismo mes que la posición <code>i</code> de la lista. La diferencia es que la matriz tiene <b>tamaño fijo</b> (12 meses son 12 meses) mientras que la lista puede crecer, y por eso se eligen estructuras distintas para cada cosa.</p>
+         <p>Para la parte de dibujar en consola, lo que necesitas está en el anexo de formato decimal y en el <code>printf</code>:</p>
+         <ul>
+           <li><code>%-10s</code> alinea texto a la izquierda en un ancho fijo; <code>%3d</code> alinea números a la derecha. Eso es lo que mantiene las columnas rectas.</li>
+           <li>Para una barra proporcional, <code>"*".repeat(n)</code> construye la cadena de golpe; también vale <code>Collections.nCopies</code> y un bucle.</li>
+           <li>Para la versión vertical hay que recorrer por <b>filas de altura</b>, no por meses: se pinta la línea de arriba del todo, luego la siguiente, y en cada una se mira qué meses llegan hasta ahí.</li>
+           <li><code>substring(0, 3)</code> te da las tres primeras letras de cada mes para la cabecera.</li>
+         </ul>
+         <p class="note">Empieza por la versión horizontal, que es un bucle sencillo, y solo cuando funcione pasa a la vertical. La vertical obliga a darle la vuelta a los bucles, y es mucho más fácil de pensar cuando ya tienes los datos bien cargados y comprobados.</p>` }
+  ]}
+]},
+
+{ id:"c10", title:"Anexos", sections:[
+
+  { id:"sA1", title:"Anexo I · Excepciones", steps:[
+
+    { t:"Qué es una excepción", file:"Excepciones@0", lines:[7,8,10,12,14], view:"split", panel:"console", run:true, tree:8,
       log:["ANTES DE HACER LA DIVISIÓN",
            "err|Exception in thread \"main\" java.lang.ArithmeticException: / by zero",
            "err|    at com.ies.dinamicas.anexos.Excepciones.main(Excepciones.java:12)",
@@ -618,7 +957,7 @@ while (it.hasNext()) {
          <p>Tenemos tres instrucciones. La primera se ejecuta, la segunda lanza la excepción y la tercera <b>no llega nunca</b>.</p>
          <p class="note">En lo referente a las excepciones hay que decir que <b>se aprenden a base de experiencia</b>, de encontrártelas y de saber solucionarlas. Es casi imposible aprenderse todas las que hay.</p>` },
 
-    { t:"La jerarquía de Throwable", view:"jer", panel:"jer", jer:"excepciones", tree:6,
+    { t:"La jerarquía de Throwable", view:"jer", panel:"jer", jer:"excepciones", tree:8,
       n:"Las clases de las excepciones tienen como clase padre la clase Throwable, por tanto se mantiene una jerarquía. Hay muchísimas más de las que se muestran aquí.",
       q:{q:"¿Por qué el compilador te obliga a capturar ParseException y no NullPointerException?",
          a:"Porque ParseException es checked: hereda de Exception pero no de RuntimeException, y Java entiende que es un fallo previsible que debes gestionar. Un NullPointerException puede saltar en casi cualquier línea; obligarte a capturarlo en todas sería inviable."},
@@ -629,7 +968,7 @@ while (it.hasNext()) {
          </div>
          <p>Las <i>unchecked</i> suelen ser <b>errores de programación</b>: lo correcto casi nunca es capturarlas, sino arreglar el código que las provoca. Las <i>checked</i> son situaciones previsibles del mundo real: el fichero no está, la fecha viene mal escrita.</p>` },
 
-    { t:"try, catch y finally", file:"Excepciones@1", lines:[12,13,14,16,17,18,20,21,22,24,25,26,27], view:"split", panel:"console", run:true, tree:6,
+    { t:"try, catch y finally", file:"Excepciones@1", lines:[12,13,14,16,17,18,20,21,22,24,25,26,27], view:"split", panel:"console", run:true, tree:8,
       log:["ANTES DE HACER LA DIVISIÓN",
            "Error aritmético: / by zero",
            "Fin del intento de división",
@@ -644,9 +983,9 @@ while (it.hasNext()) {
          <p class="note">Ojo con el orden de los <code>catch</code>: van de la excepción <b>más concreta a la más general</b>. Si pones <code>catch (Exception e)</code> el primero, se lo traga todo y los demás ni se compilan.</p>` }
   ]},
 
-  { id:"s72", title:"Anexo II · Fechas", steps:[
+  { id:"sA2", title:"Anexo II · Fechas", steps:[
 
-    { t:"Date y Calendar", file:"Fechas", lines:[12,13,14,16,17,18,19,20,21], view:"split", panel:"console", run:true, tree:6,
+    { t:"Date y Calendar", file:"Fechas", lines:[12,13,14,16,17,18,19,20,21], view:"split", panel:"console", run:true, tree:8,
       log:["Thu Dec 17 18:56:09 CET 2026",
            "Formato 1: 06:56:09 p. m.",
            "Formato 2: 17 de diciembre de 2026. 18:56:09 CET",
@@ -665,7 +1004,7 @@ Date fecha = fechaCalendar.getTime();</pre>
          <p class="warn">En <code>Calendar</code>, <b>los meses empiezan en 0</b>: enero es 0 y diciembre es 11. Es origen de errores constantes.</p>
          <p class="note">Nota de actualidad: <code>Date</code> y <code>Calendar</code> son la API antigua. Desde Java 8 existe <code>java.time</code> (<code>LocalDate</code>, <code>LocalDateTime</code>, <code>DateTimeFormatter</code>), que es más clara y donde los meses sí van del 1 al 12. Conviene conocer <code>Date</code> porque está en todo el código existente, pero en proyectos nuevos se usa <code>java.time</code>.</p>` },
 
-    { t:"Formatear y comparar", view:"split", panel:"tabla", tabla:"fechas", file:"Fechas", lines:[23,24,25,26,27,29,30,31,33,34,35,36,37,38,39,40], tree:6,
+    { t:"Formatear y comparar", view:"split", panel:"tabla", tabla:"fechas", file:"Fechas", lines:[23,24,25,26,27,29,30,31,33,34,35,36,37,38,39,40], tree:8,
       n:"Si queremos mostrar la fecha de otra forma hay que definir el formato con la clase SimpleDateFormat. Y para comparar fechas, el método compareTo devuelve un número negativo si la fecha es anterior, positivo si es posterior y cero si son iguales.",
       h:`<p>Para incluir <b>texto literal</b> dentro del formato hay que ponerlo entre comillas simples: <code>'de'</code>.</p>
          <p class="warn">Presta especial atención a cómo formateas las horas. No es lo mismo <code>hh:mm:ss</code> que <code>HH:mm:ss</code>: con la <b>h minúscula</b> las horas van de 1 a 12, y con la <b>H mayúscula</b> van de 0 a 23. Con minúscula y sin la <code>a</code> del AM/PM, las seis de la tarde y las seis de la mañana salen idénticas.</p>
@@ -678,16 +1017,16 @@ Date fecha = fechaCalendar.getTime();</pre>
          </table>
          <p>Este convenio —negativo, cero, positivo— no es de <code>Date</code>: es el de la interfaz <code>Comparable</code>, y lo comparten <code>String</code>, los números y cualquier clase tuya que la implemente. Es también lo que usa <code>Collections.sort</code> para ordenar.</p>` },
 
-    { t:"parse: de texto a fecha", file:"Fechas", lines:[42,43,44,45,46,47,48,49], view:"split", panel:"teoria", tree:6,
+    { t:"parse: de texto a fecha", file:"Fechas", lines:[42,43,44,45,46,47,48,49], view:"split", panel:"teoria", tree:8,
       n:"SimpleDateFormat permite también el proceso contrario: crear un objeto Date a partir de una cadena de caracteres, siempre que cumpla con el formato definido. El método es parse y genera una excepción de tipo checked, así que hay que gestionarla.",
       h:`<p>Si el formato es <code>"dd-MM-yyyy"</code>, cualquier cadena del estilo <code>"24-01-2019"</code> permitirá crear objetos <code>Date</code>.</p>
          <p>El método <code>parse</code> genera una <code>ParseException</code> de tipo <b>checked</b>. Por ello, para que el programa compile, se deberá gestionar mediante <code>try-catch</code> o lanzarse usando <code>throws</code>. Aquí se juntan los dos anexos: el de fechas necesita el de excepciones.</p>
          <p class="warn">Hay una errata muy repetida en este punto, y conviene que la detectes: el patrón <code>"dd-mm-yyyy"</code> con <b>eme minúscula</b> no significa mes, significa <b>minutos</b>. Al formatear una fecha saldría el número de minutos donde esperabas el mes, y no da ningún error. El mes es <code>MM</code>.</p>` }
   ]},
 
-  { id:"s73", title:"Anexo III · Formato decimal", steps:[
+  { id:"sA3", title:"Anexo III · Formato decimal", steps:[
 
-    { t:"DecimalFormat", file:"Decimales", lines:[12,13,14,16,17,19,20,21,23,24,25,26], view:"split", panel:"tabla", tabla:"decimal", tree:6,
+    { t:"DecimalFormat", file:"Decimales", lines:[12,13,14,16,17,19,20,21,23,24,25,26], view:"split", panel:"tabla", tabla:"decimal", tree:8,
       n:"La clase DecimalFormat permite mostrar los números con el formato que queramos. Que quede claro: usar dos decimales no es algo que se haga con las variables. En el código se usa double con todos sus decimales, y lo único que se hace es darle formato a la hora de presentarlo.",
       q:{q:"Con la máscara \"#.##\", ¿qué imprime el número 1.2356?",
          a:"1,24. DecimalFormat es lo bastante listo como para redondear: mira la cifra siguiente a la última visible y, si es 5 o más, incrementa."},
@@ -699,7 +1038,7 @@ Date fecha = fechaCalendar.getTime();</pre>
          <p>Se pueden combinar: <code>#</code> en la parte entera y <code>0</code> en la decimal, para que salgan dos decimales aunque sean ceros pero sin rellenar por delante.</p>
          <p class="note">Una característica curiosa: si usas <code>%</code> en la máscara, el número <b>se multiplica automáticamente por 100</b> al presentarlo. Útil y sorprendente la primera vez.</p>` },
 
-    { t:"Símbolos y reconstrucción", file:"Decimales", lines:[28,29,30,31,32,34,35,36,37,38,40,41,42,43], view:"split", panel:"console", run:true, tree:6,
+    { t:"Símbolos y reconstrucción", file:"Decimales", lines:[28,29,30,31,32,34,35,36,37,38,40,41,42,43], view:"split", panel:"console", run:true, tree:8,
       log:["3,43","0003,40","34,44%","1,23","1,24","3.4324","3.4324",
            "Reconstruido: 1234.5678",
            "",
@@ -718,9 +1057,9 @@ DecimalFormatSymbols ingles = DecimalFormatSymbols.getInstance(Locale.ENGLISH);<
          <p class="note">Esto es útil para leer lo que escribe un usuario «en formato humano»: <code>1.234,56</code> con separadores de miles no se lo traga <code>Double.parseDouble</code>, pero <code>DecimalFormat.parse</code> sí.</p>` }
   ]},
 
-  { id:"s74", title:"Anexo IV · Expresiones regulares", steps:[
+  { id:"sA4", title:"Anexo IV · Expresiones regulares", steps:[
 
-    { t:"Describir un patrón", view:"split", panel:"tabla", tabla:"regex", file:"Regex", lines:[10,11,12], tree:6,
+    { t:"Describir un patrón", view:"split", panel:"tabla", tabla:"regex", file:"Regex", lines:[10,11,12], tree:8,
       n:"¿Tienen algo en común todos los números de DNI y de NIE? Los dos siguen un patrón que podría describirse como: una letra inicial opcional, seguida de una secuencia numérica y finalizando con otra letra. Pues esta es la función de las expresiones regulares: comprobar si una cadena sigue o no un patrón preestablecido.",
       h:`<p>Los DNI y los NIE tienen una estructura fija: <code>X1234567Z</code> en el caso del NIE y <code>1234567Z</code> en el del DNI. Ambos siguen un patrón: <b>una letra inicial opcional, una secuencia numérica y una letra final</b>.</p>
          <p>Las expresiones regulares son un mecanismo para describir esos patrones. Existen muchas librerías diferentes para trabajar con ellas y casi todas siguen una sintaxis similar, con ligeras variaciones.</p>
@@ -731,7 +1070,7 @@ DecimalFormatSymbols ingles = DecimalFormatSymbols.getInstance(Locale.ENGLISH);<
          </ol>
          <p class="note">Es importante que sepas que <b>se diferencia entre mayúsculas y minúsculas</b>: <code>[a-z]</code> y <code>[A-Z]</code> no son lo mismo.</p>` },
 
-    { t:"Pattern y Matcher", file:"Regex", lines:[10,11,12,14,15,16,17,18], view:"split", panel:"tabla", tabla:"matcher", tree:6,
+    { t:"Pattern y Matcher", file:"Regex", lines:[10,11,12,14,15,16,17,18], view:"split", panel:"tabla", tabla:"matcher", tree:8,
       n:"Java ofrece las clases Pattern y Matcher. Pattern se usa para procesar la expresión regular y compilarla, lo cual significa verificar que es correcta y dejarla lista para su utilización. Matcher sirve para comprobar si una cadena cualquiera sigue o no ese patrón.",
       q:{q:"¿Cuál es la diferencia entre matches() y find()?",
          a:"matches() exige que TODA la cadena encaje, de principio a fin. find() busca el patrón en cualquier parte de la cadena, y cada llamada salta a la siguiente coincidencia. Confundirlos es el error número uno con expresiones regulares."},
@@ -742,7 +1081,7 @@ if (m.matches()) { ... }</pre>
          <p class="warn">Compilar un patrón cuesta. Si lo vas a usar dentro de un bucle, <b>compílalo fuera</b>: crear el <code>Pattern</code> en cada vuelta es un desperdicio que se nota.</p>
          <p>Existe también el atajo <code>"texto".matches("patrón")</code>, que es lo mismo que <code>matches()</code> pero sin crear nada. Cómodo para una comprobación suelta, caro dentro de un bucle.</p>` },
 
-    { t:"Grupos: trocear la cadena", file:"Regex", lines:[20,21,22,24,25,26,27,28,29], view:"split", panel:"console", run:true, tree:6,
+    { t:"Grupos: trocear la cadena", file:"Regex", lines:[20,21,22,24,25,26,27,28,29], view:"split", panel:"console", run:true, tree:8,
       log:["Si, contiene el patrón",
            "Letra inicial (opcional):X","Número:123456789","Letra NIF:Z","Coincidencia entera: X123456789Z",
            "Letra inicial (opcional):","Número:00110011","Letra NIF:M","Coincidencia entera: Y00110011M",
@@ -759,9 +1098,9 @@ if (m.matches()) { ... }</pre>
          <p class="note">Y el consejo más práctico de todo el anexo, que ya daban los apuntes: <b>consulta si ya existe la expresión que quieres antes de diseñarla</b>. Las de correo, DNI, teléfono o matrícula están escritas y probadas desde hace años.</p>` }
   ]},
 
-  { id:"s75", title:"Cierre", steps:[
+  { id:"sA5", title:"Cierre", steps:[
 
-    { t:"Lo que te llevas de la unidad", view:"teoria", tree:6,
+    { t:"Lo que te llevas de la unidad", view:"teoria", tree:8,
       n:"Y hasta aquí la unidad cuatro. Has pasado de los arrays de tamaño fijo a las colecciones, que crecen y se encogen solas. Lo que viene después es llenarlas con objetos de tus propias clases, y eso es justo la unidad cinco.",
       h:`<h4>El mapa de la unidad</h4>
          <table class="tbl">
@@ -786,7 +1125,7 @@ if (m.matches()) { ... }</pre>
          <h4>Qué viene después</h4>
          <p>En todos los ejemplos de esta unidad has guardado cadenas y números. En la <b>unidad 5</b> aprenderás a escribir tus propias clases, y entonces estas mismas colecciones pasarán a guardar <code>Libro</code>, <code>Producto</code> o <code>Empleado</code>. Allí buscarás dentro de la colección <b>recorriéndola y comparando un atributo a mano</b>, que es lo que se puede hacer con lo que sabes.</p>
          <p>Y en la <b>unidad 6</b> llegan <code>equals</code> y <code>hashCode</code>: los dos métodos que le enseñan a la colección cuándo dos objetos tuyos son «el mismo», y que hacen que <code>contains</code>, <code>indexOf</code> y <code>remove</code> funcionen por contenido. Ahí verás por qué hemos insistido tanto en ellos.</p>
-         <p class="note">Antes de pasar de pantalla, escribe un programa pequeño con un menú que mantenga una lista de cadenas: añadir, listar, buscar, borrar y vaciar. Es el esqueleto exacto que te van a pedir en los ejercicios de la unidad siguiente, pero sin la parte de las clases.</p>` }
+         <p class="note">Antes de pasar de pantalla, escribe un programa pequeño con un menú que mantenga una lista de cadenas: añadir, listar, buscar, borrar y vaciar. Tienes el esqueleto en el capítulo 8 y los enunciados en el 9.</p>` }
   ]}
 ]}
 

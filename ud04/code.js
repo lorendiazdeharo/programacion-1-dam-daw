@@ -596,6 +596,398 @@ public class ListIteradores {
     }
 }`},
 
+/* ================= OPERACIONES SOBRE LA COLECCIÓN COMPLETA ================= */
+
+"Operaciones": { name:"Operaciones.java", path:"com.ies.dinamicas.operaciones", lang:"java", src:
+`package com.ies.dinamicas.operaciones;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Operaciones que actúan sobre la lista entera, no sobre un elemento.
+ * Casi todas viven en la clase de utilidades Collections.
+ */
+public class Operaciones {
+
+    public static void main(String[] args) {
+
+        List<String> lenguajes = new ArrayList<>();
+        Collections.addAll(lenguajes, "Java", "Python", "C", "Kotlin", "Go");
+        System.out.println("Original:    " + lenguajes);
+
+        // --- Reordenar ---
+        Collections.sort(lenguajes);
+        System.out.println("Ordenada:    " + lenguajes);
+
+        Collections.reverse(lenguajes);
+        System.out.println("Invertida:   " + lenguajes);
+
+        Collections.swap(lenguajes, 0, 4);
+        System.out.println("0 y 4:       " + lenguajes);
+
+        Collections.shuffle(lenguajes);
+        System.out.println("Barajada:    " + lenguajes);
+
+        // --- Consultar ---
+        Collections.sort(lenguajes);
+        System.out.println("Menor:       " + Collections.min(lenguajes));
+        System.out.println("Mayor:       " + Collections.max(lenguajes));
+        System.out.println("¿Cuántos C?  " + Collections.frequency(lenguajes, "C"));
+        System.out.println("Posición Go: " + Collections.binarySearch(lenguajes, "Go"));
+
+        // --- Trocear: subList NO copia, es una ventana sobre la original ---
+        List<String> trozo = lenguajes.subList(1, 3);   // del 1 al 2, el 3 no entra
+        System.out.println("subList(1,3):" + trozo);
+
+        // --- Copiar de verdad: constructor copia ---
+        List<String> copia = new ArrayList<>(lenguajes);
+        copia.add("Rust");
+        System.out.println("Copia:       " + copia);
+        System.out.println("Original:    " + lenguajes);   // intacta
+
+        // --- Unir ---
+        List<String> union = new ArrayList<>(lenguajes);
+        union.addAll(copia);
+        System.out.println("Unidas:      " + union.size() + " elementos");
+
+        // --- Comparar: equals compara contenido Y orden ---
+        List<String> otra = new ArrayList<>(lenguajes);
+        System.out.println("¿Iguales?    " + lenguajes.equals(otra));
+        Collections.reverse(otra);
+        System.out.println("Tras girar:  " + lenguajes.equals(otra));
+
+        // --- Vaciar y comprobar ---
+        otra.clear();
+        System.out.println("¿Vacía?      " + otra.isEmpty() + " · size: " + otra.size());
+    }
+}`},
+
+"OperacionesMapa": { name:"OperacionesMapa.java", path:"com.ies.dinamicas.operaciones", lang:"java", src:
+`package com.ies.dinamicas.operaciones;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Las mismas operaciones de bloque, pero sobre mapas.
+ */
+public class OperacionesMapa {
+
+    public static void main(String[] args) {
+
+        Map<String, Integer> stock = new HashMap<>();
+        stock.put("tornillos", 500);
+        stock.put("tuercas", 320);
+        stock.put("arandelas", 500);
+        System.out.println("Original:  " + stock);
+
+        // --- Buscar por VALOR, no por clave ---
+        System.out.println("¿Hay 320?  " + stock.containsValue(320));
+
+        // Todas las claves que tienen ese valor: hay que recorrer
+        System.out.print("Con 500:   ");
+        for (Map.Entry<String, Integer> e : stock.entrySet()) {
+            if (e.getValue() == 500) {
+                System.out.print(e.getKey() + " ");
+            }
+        }
+        System.out.println();
+
+        // --- Copiar y unir ---
+        Map<String, Integer> copia = new HashMap<>(stock);   // constructor copia
+        Map<String, Integer> otros = new HashMap<>();
+        otros.put("clavos", 1000);
+        copia.putAll(otros);                                 // unir
+        System.out.println("Copia:     " + copia);
+        System.out.println("Original:  " + stock);           // intacto
+
+        // --- Comparar: equals NO mira el orden, solo las parejas ---
+        System.out.println("¿Iguales?  " + stock.equals(new HashMap<>(stock)));
+
+        // --- Intercambiar los valores de dos claves ---
+        int aux = stock.get("tornillos");
+        stock.put("tornillos", stock.get("tuercas"));
+        stock.put("tuercas", aux);
+        System.out.println("Cambiados: " + stock);
+
+        // --- Invertir: el valor pasa a ser clave ---
+        Map<Integer, String> invertido = new HashMap<>();
+        for (Map.Entry<String, Integer> e : stock.entrySet()) {
+            invertido.put(e.getValue(), e.getKey());
+        }
+        System.out.println("Invertido: " + invertido);
+
+        // --- Ordenar por clave: TreeMap ---
+        Map<String, Integer> ordenado = new TreeMap<>(stock);
+        System.out.println("Ordenado:  " + ordenado);
+
+        // Un TreeMap además sabe darte trozos
+        TreeMap<String, Integer> arbol = new TreeMap<>(stock);
+        System.out.println("Primera:   " + arbol.firstKey() + " · última: " + arbol.lastKey());
+        System.out.println("Submapa:   " + arbol.headMap("t"));
+    }
+}`},
+
+/* ================= ESTRUCTURAS PARALELAS ================= */
+
+"Paralelas": { name:"Paralelas.java", path:"com.ies.dinamicas.paralelas", lang:"java", src:
+`package com.ies.dinamicas.paralelas;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Dos listas paralelas: la posición i de una se corresponde
+ * con la posición i de la otra. Mantener esa correspondencia
+ * es responsabilidad del programador.
+ */
+public class Paralelas {
+
+    private static List<String> ciudades = new ArrayList<>();
+    private static List<Integer> habitantes = new ArrayList<>();
+
+    public static void main(String[] args) {
+
+        alta("Sagunto", 66000);
+        alta("Valencia", 800000);
+        alta("Teruel", 35000);
+        mostrar();
+
+        System.out.println("Valencia está en la posición " + buscar("Valencia"));
+        System.out.println("Teruel tiene " + habitantesDe("Teruel") + " habitantes");
+
+        baja("Valencia");
+        mostrar();
+
+        // La operación clave si hay que ordenar: mover SIEMPRE las dos
+        intercambiar(0, 1);
+        mostrar();
+
+        System.out.println("¿Siguen sincronizadas? " + estanSincronizadas());
+    }
+
+    /** Alta: siempre en las dos listas, siempre en el mismo orden. */
+    public static void alta(String ciudad, int poblacion) {
+        ciudades.add(ciudad);
+        habitantes.add(poblacion);
+    }
+
+    /** Baja: se busca una vez y se borra la MISMA posición en las dos. */
+    public static void baja(String ciudad) {
+        int pos = buscar(ciudad);
+        if (pos == -1) {
+            System.out.println("No existe: " + ciudad);
+            return;
+        }
+        ciudades.remove(pos);
+        habitantes.remove(pos);     // ¡ojo! remove(int), borra por posición
+    }
+
+    public static int buscar(String ciudad) {
+        return ciudades.indexOf(ciudad);
+    }
+
+    public static int habitantesDe(String ciudad) {
+        int pos = buscar(ciudad);
+        return pos == -1 ? -1 : habitantes.get(pos);
+    }
+
+    /** Intercambia dos posiciones en AMBAS listas a la vez. */
+    public static void intercambiar(int i, int j) {
+        Collections.swap(ciudades, i, j);
+        Collections.swap(habitantes, i, j);
+    }
+
+    /** Comprobación de seguridad: el invariante de las listas paralelas. */
+    public static boolean estanSincronizadas() {
+        return ciudades.size() == habitantes.size();
+    }
+
+    public static void mostrar() {
+        if (ciudades.isEmpty()) {
+            System.out.println("(no hay datos)");
+            return;
+        }
+        System.out.println("---");
+        for (int i = 0; i < ciudades.size(); i++) {
+            System.out.printf("%d. %-10s %,10d%n", i, ciudades.get(i), habitantes.get(i));
+        }
+    }
+}`},
+
+"ParalelasMal": { name:"ParalelasMal.java", path:"com.ies.dinamicas.paralelas", lang:"java", src:
+`package com.ies.dinamicas.paralelas;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * El fallo que acecha en todo programa con listas paralelas:
+ * tocar una y olvidarse de la otra.
+ */
+public class ParalelasMal {
+
+    public static void main(String[] args) {
+
+        List<String> ciudades = new ArrayList<>();
+        List<Integer> habitantes = new ArrayList<>();
+
+        ciudades.add("Sagunto");    habitantes.add(66000);
+        ciudades.add("Valencia");   habitantes.add(800000);
+        ciudades.add("Teruel");     habitantes.add(35000);
+
+        // ✗ Se borra de una lista y no de la otra
+        ciudades.remove(0);
+
+        // A partir de aquí todo está desplazado y NADIE avisa
+        for (int i = 0; i < ciudades.size(); i++) {
+            System.out.println(ciudades.get(i) + ": " + habitantes.get(i));
+        }
+
+        System.out.println("ciudades: " + ciudades.size()
+                         + " · habitantes: " + habitantes.size());
+    }
+}`},
+
+"ParalelasMapa": { name:"ParalelasMapa.java", path:"com.ies.dinamicas.paralelas", lang:"java", src:
+`package com.ies.dinamicas.paralelas;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Dos mapas paralelos: comparten la clave en lugar de la posición.
+ * Mucho más robustos que dos listas, porque la clave no se desplaza.
+ */
+public class ParalelasMapa {
+
+    public static void main(String[] args) {
+
+        Map<Integer, String> titulos = new HashMap<>();
+        Map<Integer, String> generos = new HashMap<>();
+
+        alta(titulos, generos, 103, "Rayuela", "Novela");
+        alta(titulos, generos, 101, "El Quijote", "Novela");
+        alta(titulos, generos, 102, "Antología", "Poesía");
+
+        mostrar(titulos, generos);
+
+        // Buscar por el valor del segundo mapa
+        System.out.print("De poesía: ");
+        for (Map.Entry<Integer, String> e : generos.entrySet()) {
+            if (e.getValue().equals("Poesía")) {
+                System.out.print(titulos.get(e.getKey()) + " ");
+            }
+        }
+        System.out.println();
+
+        // Baja: de los dos mapas, con la misma clave
+        titulos.remove(102);
+        generos.remove(102);
+
+        System.out.println("¿Sincronizados? "
+                + titulos.keySet().equals(generos.keySet()));
+
+        // Ordenar por clave: basta con volcarlo en un TreeMap
+        System.out.println("Por ID: " + new TreeMap<>(titulos));
+    }
+
+    public static void alta(Map<Integer, String> t, Map<Integer, String> g,
+                            int id, String titulo, String genero) {
+        if (t.containsKey(id)) {
+            System.out.println("Ese ID ya existe: " + id);
+            return;
+        }
+        t.put(id, titulo);
+        g.put(id, genero);
+    }
+
+    public static void mostrar(Map<Integer, String> t, Map<Integer, String> g) {
+        for (Integer id : new TreeMap<>(t).keySet()) {
+            System.out.printf("%d · %-12s %s%n", id, t.get(id), g.get(id));
+        }
+    }
+}`},
+
+"MenuEsqueleto": { name:"MenuEsqueleto.java", path:"com.ies.dinamicas.paralelas", lang:"java", src:
+`package com.ies.dinamicas.paralelas;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * El esqueleto de un programa con menú. Cada opción llama a UN método:
+ * ese es todo el secreto de «modularizar».
+ */
+public class MenuEsqueleto {
+
+    private static final List<String> ciudades = new ArrayList<>();
+    private static final List<Integer> habitantes = new ArrayList<>();
+    private static final Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int opcion;
+        do {
+            mostrarMenu();
+            opcion = leerEntero("Opción: ");
+            switch (opcion) {
+                case 1 -> alta();
+                case 2 -> listar();
+                case 3 -> modificar();
+                case 4 -> baja();
+                case 5 -> buscar();
+                case 6 -> ordenar();
+                case 7 -> vaciar();
+                case 0 -> System.out.println("Hasta luego");
+                default -> System.out.println("Opción no válida");
+            }
+        } while (opcion != 0);
+    }
+
+    private static void mostrarMenu() {
+        System.out.println("""
+
+                1. Agregar     2. Mostrar    3. Actualizar
+                4. Eliminar    5. Buscar     6. Ordenar
+                7. Vaciar      0. Salir""");
+    }
+
+    /** Lee un entero sin romperse si el usuario escribe letras. */
+    private static int leerEntero(String mensaje) {
+        System.out.print(mensaje);
+        while (!sc.hasNextInt()) {
+            System.out.print("Eso no es un número. " + mensaje);
+            sc.next();
+        }
+        int n = sc.nextInt();
+        sc.nextLine();          // consumir el salto de línea pendiente
+        return n;
+    }
+
+    private static boolean hayDatos() {
+        if (ciudades.isEmpty()) {
+            System.out.println("La lista está vacía");
+            return false;
+        }
+        return true;
+    }
+
+    // TODO: una opción, un método
+    private static void alta()      { }
+    private static void listar()    { if (!hayDatos()) return; }
+    private static void modificar() { if (!hayDatos()) return; }
+    private static void baja()      { if (!hayDatos()) return; }
+    private static void buscar()    { if (!hayDatos()) return; }
+    private static void ordenar()   { if (!hayDatos()) return; }
+    private static void vaciar()    { ciudades.clear(); habitantes.clear(); }
+}`},
+
 /* ================= ANEXO I · EXCEPCIONES ================= */
 
 "Excepciones@0": { name:"Excepciones.java", path:"com.ies.dinamicas.anexos", lang:"java", src:
@@ -818,6 +1210,12 @@ window.BYNAME = {
   "Excepciones.java": "Excepciones@1",
   "Fechas.java": "Fechas",
   "Decimales.java": "Decimales",
+  "Operaciones.java": "Operaciones",
+  "OperacionesMapa.java": "OperacionesMapa",
+  "Paralelas.java": "Paralelas",
+  "ParalelasMal.java": "ParalelasMal",
+  "ParalelasMapa.java": "ParalelasMapa",
+  "MenuEsqueleto.java": "MenuEsqueleto",
   "Regex.java": "Regex"
 };
 
@@ -857,8 +1255,29 @@ window.TREES = {
   "com.ies.dinamicas.recorridos|Iteradores.java:J|ListIteradores.java:J|Recorridos.java:J"
  ],
  "6": [
-  "com.ies.dinamicas|Estaticos.java:J",
-  "com.ies.dinamicas.anexos|Decimales.java:J|Excepciones.java:J|Fechas.java:J|Regex.java:J",
+ "com.ies.dinamicas|Estaticos.java:J",
+"com.ies.dinamicas.operaciones|Operaciones.java:J|OperacionesMapa.java:J",
+  "com.ies.dinamicas.conjuntos|Fiesta.java:J",
+  "com.ies.dinamicas.envoltorios|Envoltorios.java:J|LeerEntero.java:J",
+  "com.ies.dinamicas.listas|Inventario.java:J|Listas.java:J|Notas.java:J|NotasMal.java:J",
+  "com.ies.dinamicas.mapas|Censo.java:J|Contador.java:J|Mapas.java:J",
+  "com.ies.dinamicas.recorridos|Iteradores.java:J|ListIteradores.java:J|Recorridos.java:J"
+ ],
+ "7": [
+ "com.ies.dinamicas|Estaticos.java:J",
+"com.ies.dinamicas.operaciones|Operaciones.java:J|OperacionesMapa.java:J",
+"com.ies.dinamicas.paralelas|MenuEsqueleto.java:J|Paralelas.java:J|ParalelasMal.java:J|ParalelasMapa.java:J",
+  "com.ies.dinamicas.conjuntos|Fiesta.java:J",
+  "com.ies.dinamicas.envoltorios|Envoltorios.java:J|LeerEntero.java:J",
+  "com.ies.dinamicas.listas|Inventario.java:J|Listas.java:J|Notas.java:J|NotasMal.java:J",
+  "com.ies.dinamicas.mapas|Censo.java:J|Contador.java:J|Mapas.java:J",
+  "com.ies.dinamicas.recorridos|Iteradores.java:J|ListIteradores.java:J|Recorridos.java:J"
+ ],
+ "8": [
+ "com.ies.dinamicas|Estaticos.java:J",
+"com.ies.dinamicas.anexos|Decimales.java:J|Excepciones.java:J|Fechas.java:J|Regex.java:J",
+"com.ies.dinamicas.operaciones|Operaciones.java:J|OperacionesMapa.java:J",
+"com.ies.dinamicas.paralelas|MenuEsqueleto.java:J|Paralelas.java:J|ParalelasMal.java:J|ParalelasMapa.java:J",
   "com.ies.dinamicas.conjuntos|Fiesta.java:J",
   "com.ies.dinamicas.envoltorios|Envoltorios.java:J|LeerEntero.java:J",
   "com.ies.dinamicas.listas|Inventario.java:J|Listas.java:J|Notas.java:J|NotasMal.java:J",
