@@ -762,36 +762,385 @@ Punto p2 = new Punto(p1);</pre>
 
   { id:"s55", title:"Momento de práctica", steps:[
 
-    { t:"Tu turno: la clase Coche", file:"Coche", lines:[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23], view:"split", panel:"uml", uml:"coche", tree:4,
-      n:"Y ahora te toca a ti. Aquí tienes el esqueleto de una clase Coche con sus atributos ya escritos y seis tareas pendientes. Aplica todo lo de la unidad: constructores sobrecargados, constructor copia, métodos con control de valores y un contador estático.",
-      h:`<p>Completa la clase <code>Coche</code> siguiendo los <code>TODO</code> del código. El diagrama de la derecha es el objetivo.</p>
+    { t:"Tu turno: la clase Bicicleta", file:"Bicicleta", lines:[9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24], view:"split", panel:"uml", uml:"bicicleta", tree:4,
+      n:"Y ahora te toca a ti. Aquí tienes el esqueleto de una clase Bicicleta con sus atributos ya escritos y siete tareas pendientes. Aplica todo lo de la unidad: constructores sobrecargados, constructor copia, métodos con control de valores y un contador estático.",
+      h:`<p>Completa la clase <code>Bicicleta</code> siguiendo los <code>TODO</code> del código. El diagrama de la derecha es el objetivo.</p>
          <ol>
            <li><b>Constructor sin parámetros</b>: marca y modelo a <code>"desconocido"</code>, color <code>"blanco"</code>, año el actual, velocidad 0.</li>
-           <li><b>Constructor con marca, modelo, color y año</b>. Que sea el que hace el trabajo: incrementa <code>cochesFabricados</code>.</li>
-           <li><b>Constructor copia</b>, que reciba un <code>Coche</code> y reproduzca su estado.</li>
-           <li><b>acelerar(double incremento)</b>: suma a la velocidad, pero sin pasar nunca de 180.</li>
+           <li><b>Constructor con marca, modelo, color y año</b>. Que sea el que hace el trabajo: incrementa <code>bicicletasFabricadas</code>.</li>
+           <li><b>Constructor copia</b>, que reciba una <code>Bicicleta</code> y reproduzca su estado.</li>
+           <li><b>pedalear(double incremento)</b>: suma a la velocidad, pero sin pasar nunca de <code>VELOCIDAD_MAXIMA</code>.</li>
            <li><b>frenar(double decremento)</b>: resta, pero sin bajar nunca de 0.</li>
-           <li><b>obtenerCochesFabricados()</b>: estático, devuelve el contador.</li>
+           <li><b>obtenerBicicletasFabricadas()</b>: estático, devuelve el contador.</li>
+           <li><b>toString()</b> con <code>String.format</code>, para que imprima «Orbea Alma azul (2024), 0,0 km/h».</li>
          </ol>
          <h4>Para subir nota</h4>
          <ul>
-           <li>Genera los <i>getters</i> y <i>setters</i> con Alt+Insert, pero <b>solo los que tengan sentido</b>: ¿debería existir <code>establecerVelocidad</code> pudiendo acelerar y frenar? ¿Y <code>establecerAnyo</code>?</li>
+           <li>Genera los <i>getters</i> y <i>setters</i> con Alt+Insert, pero <b>solo los que tengan sentido</b>: ¿debería existir <code>establecerVelocidad</code> pudiendo pedalear y frenar? ¿Y <code>establecerAnyo</code>?</li>
            <li>Haz que el <i>setter</i> del año rechace años futuros o anteriores a 1900, lanzando <code>IllegalArgumentException</code>.</li>
-           <li>Escribe <code>toString()</code> con <code>String.format</code> —lo tienes en el anexo— para que imprima «SEAT Toledo rojo (2003), 0,0 km/h».</li>
-           <li>Escribe un <code>Main</code> que cree tres coches, acelere uno hasta pasarse de 180 para comprobar el tope, haga una copia y muestre el contador.</li>
+           <li>Escribe un <code>Main</code> que cree tres bicicletas, pedalee en una hasta pasarse del tope, haga una copia y muestre el contador.</li>
          </ul>
-         <p class="note">Comprobación: si <code>acelerar</code> está bien escrito, llamarlo veinte veces con incremento 20 debe dejar la velocidad en 180 exactos, no en 400.</p>` }
+         <p class="note">Comprobación: si <code>pedalear</code> está bien escrito, llamarlo veinte veces con incremento 20 debe dejar la velocidad en 45 exactos, no en 400.</p>` }
   ]}
 ]},
 
 /* =========================================================
-   6. ANEXO: FORMATEADO DE CADENAS
+   6. OBJETOS DENTRO DE OBJETOS Y DENTRO DE COLECCIONES
    ========================================================= */
-{ id:"c6", title:"Anexo · Formateado de cadenas", sections:[
+{ id:"c6", title:"6. Objetos compuestos y colecciones", sections:[
+
+  { id:"s61", title:"Un objeto dentro de otro", steps:[
+
+    { t:"Composición: clases hechas de clases", file:"Segmento", lines:[7,8,9,10], view:"split", panel:"uml", uml:"segmento", tree:5,
+      n:"Hasta ahora los atributos de nuestras clases han sido números y cadenas. Pero un atributo puede ser de cualquier tipo, también de una clase que hayamos escrito nosotros. A esa relación se la llama composición.",
+      q:{q:"¿Qué gana Segmento guardando dos Punto en lugar de cuatro int?",
+         a:"Reutiliza todo lo que Punto ya sabe hacer: validar, copiarse, imprimirse. Si mañana Punto pasa a tener una tercera coordenada, Segmento casi no se entera. Con cuatro int habría que rehacerlo todo a mano."},
+      h:`<p>Un atributo puede ser de cualquier tipo, incluidas <b>tus propias clases</b>. Esta relación se lee así:</p>
+         <p class="note">Un <b>Segmento</b> <i>tiene</i> dos <b>Punto</b>. Un <b>Concursante</b> <i>tiene</i> un nombre completo y un domicilio. Un <b>Pedido</b> <i>tiene</i> un cliente y una dirección de entrega.</p>
+         <p>Es la forma natural de modelar datos compuestos, y es justo lo que pedía el primer ejercicio de los boletines cuando habla de reutilizar las clases: una fecha, un nombre completo, un domicilio… y un concursante que se construye con ellos.</p>
+         <table class="tbl">
+           <tr><th>Sin composición</th><th>Con composición</th></tr>
+           <tr><td>Segmento con x1, y1, x2, y2</td><td>Segmento con origen y destino, los dos <code>Punto</code></td></tr>
+           <tr><td>Hay que repetir toda la lógica de un punto</td><td>Se aprovecha la que ya está escrita y probada</td></tr>
+           <tr><td>Cuatro atributos sueltos que hay que mantener coherentes</td><td>Dos objetos que se cuidan solos</td></tr>
+         </table>` },
+
+    { t:"Usar la interfaz pública del otro objeto", file:"Segmento", lines:[27,28,29,30,31,32,33,35,36,37,38], view:"split", panel:"teoria", tree:5,
+      n:"Fíjate en cómo Segmento lee las coordenadas: con obtenerX y obtenerY, los métodos públicos de Punto. Segmento no sabe, y no necesita saber, cómo guarda Punto su estado por dentro.",
+      h:`<p>Esto es la encapsulación funcionando entre dos clases. <code>Segmento</code> trata a <code>Punto</code> como una <b>caja negra</b>: le pide lo que necesita por su interfaz pública y no entra en cómo está hecho.</p>
+         <p>La consecuencia práctica: si mañana <code>Punto</code> cambiara <code>int x, y</code> por un array de dos posiciones, <b>Segmento seguiría compilando sin tocar una línea</b>. Eso es lo que compras al encapsular.</p>
+         <p>Fíjate también en <code>calcularPuntoMedio</code>: un método puede <b>devolver un objeto</b>, no solo un número. Y lo que devuelve es un objeto nuevo, construido ahí mismo.</p>
+         <p class="note">El <code>toString()</code> de la línea 43 concatena los dos <code>Punto</code> directamente. Java invoca su <code>toString()</code> solo: por eso sale <code>(0, 0) — (3, 4)</code> y no dos direcciones de memoria.</p>` },
+
+    { t:"Guardar copias, devolver copias", file:"Segmento", lines:[12,13,14,15,16,17,23,24,25], view:"split", panel:"mem", mem:"copia", tree:5,
+      n:"Y aquí viene el detalle fino. El constructor no guarda los puntos que le pasan: guarda copias. Y el get no devuelve el punto interno: devuelve una copia. Si no lo hiciera, cualquiera podría mover los extremos del segmento desde fuera.",
+      q:{q:"Si el constructor hiciera this.origen = origen; ¿qué podría hacer quien lo llamó?",
+         a:"Seguir usando su propia variable para mover el punto, y con él el extremo del segmento, saltándose todos los métodos. El objeto habría perdido el control de su estado aunque el atributo sea privado."},
+      h:`<p>Un atributo privado que es un objeto <b>no está protegido solo con poner <code>private</code></b>:</p>
+         <pre class="mini">// ✗ Peligroso
+public Segmento(Punto origen, Punto destino) {
+    this.origen = origen;          // guardamos SU referencia
+}
+
+Punto p = new Punto(0, 0);
+Segmento s = new Segmento(p, otro);
+p.establecerX(999);                // ¡y el segmento se ha movido!</pre>
+         <p>Guardando una copia en el constructor y devolviendo una copia en el <i>getter</i>, el segmento se queda con sus propios puntos y nadie puede tocarlos por la espalda.</p>
+         <p class="warn">A esto se le llama <b>copia defensiva</b>, y es la otra cara de la copia superficial del apartado 5.4: cuando un objeto contiene objetos, copiar la referencia no copia nada.</p>` }
+  ]},
+
+  { id:"s62", title:"Un array como estado", steps:[
+
+    { t:"Cuando el atributo es una matriz", file:"Pantalla", lines:[9,10,12,13,15,16,17,18,19,20], view:"split", panel:"uml", uml:"pantalla", tree:5,
+      n:"El estado de un objeto tampoco tiene por qué ser un valor suelto: puede ser un array, o una matriz. Aquí el atributo principal es un array de dos dimensiones de caracteres, que se reserva en el constructor con el tamaño que nos pidan.",
+      h:`<p>Un tablero, una cuadrícula, una imagen, un horario: todo eso es un objeto cuyo estado es un array.</p>
+         <p>Tres cosas que hace bien esta clase:</p>
+         <ol>
+           <li>El array es <b>privado</b>. Nadie de fuera puede escribir en una posición cualquiera.</li>
+           <li>El tamaño se decide <b>en el constructor</b>, y se guarda en atributos: el objeto siempre sabe cómo de grande es.</li>
+           <li>El constructor deja el objeto en un <b>estado válido</b>: llama a <code>apagarTodo()</code>, así que no quedan posiciones sin inicializar.</li>
+         </ol>
+         <p class="note">Sin ese <code>apagarTodo()</code>, el array contendría el valor por defecto de <code>char</code>, que es <code>'\\u0000'</code>: un carácter invisible. Al imprimirlo no verías nada y pensarías que el programa no funciona.</p>` },
+
+    { t:"La clase vigila sus propios límites", file:"Pantalla", lines:[30,31,32,33,35,36,37,38,39,40,41,43,44,45], view:"split", panel:"console", run:true, tree:5,
+      log:["false",
+           "#.......#",
+           ".........",
+           "....#....",
+           ".........",
+           "#...#...#",
+           "Encendidos: 6",
+           "",
+           "inf|Process finished with exit code 0"],
+      n:"Fíjate en el método privado esValida. Todos los métodos públicos pasan por él antes de tocar el array, así que es imposible provocar un ArrayIndexOutOfBoundsException desde fuera. El encender fuera de rango devuelve false en lugar de reventar.",
+      q:{q:"¿Por qué esValida es privado y no público?",
+         a:"Porque es un detalle interno: a quien usa la pantalla no le interesa preguntarlo, le interesa que encender no rompa nada. Si mañana cambia la forma de comprobar los límites, nadie de fuera se entera."},
+      h:`<p>Ese <code>false</code> de la primera línea de la salida es <code>encender(9, 9)</code> sobre una pantalla de 5×9: no existe esa posición, así que el método no hace nada y lo dice. <b>Sin excepción y sin romper el objeto.</b></p>
+         <p>Compara las dos formas de diseñar lo mismo:</p>
+         <div class="cols">
+           <div class="box bad"><h4>El array público</h4><p>Cualquiera escribe en cualquier posición. Antes o después, alguien se sale y el programa se para.</p></div>
+           <div class="box ok"><h4>El array privado</h4><p>Solo se entra por métodos que comprueban. El objeto garantiza que su estado siempre tiene sentido.</p></div>
+         </div>
+         <p class="note">Fíjate también en el <code>for-each</code> sobre la matriz: <code>for (char[] fila : pixeles)</code> recorre las filas, y dentro otro <code>for-each</code> recorre los caracteres de cada fila. Es más limpio que dos bucles con índices cuando solo quieres leer.</p>` }
+  ]},
+
+  { id:"s63", title:"Colecciones de objetos propios", steps:[
+
+    { t:"Una lista de Producto", file:"Catalogo", lines:[14,15,17,18,19], view:"split", panel:"uml", uml:"producto", tree:5,
+      n:"Y llegamos a donde confluyen la unidad cuatro y la cinco. En la unidad anterior las listas guardaban cadenas y números. Ahora van a guardar objetos de las clases que tú escribes.",
+      h:`<p>No hay nada nuevo que aprender sobre la lista: es la misma <code>ArrayList</code> de la unidad 4. Lo único que cambia es lo que va dentro de los <code>&lt;&gt;</code>.</p>
+         <pre class="mini">List&lt;String&gt;   nombres  = new ArrayList&lt;&gt;();   // unidad 4
+List&lt;Producto&gt; catalogo = new ArrayList&lt;&gt;();   // ahora</pre>
+         <p>Lo que sí cambia es lo que la clase tiene que ofrecer para vivir cómodamente dentro de una colección. Mira el diagrama de <code>Producto</code>:</p>
+         <ul>
+           <li>Un <b>identificador que no se puede cambiar</b>: <code>codigo</code> tiene <i>getter</i> pero no <i>setter</i>. Es lo que permitirá buscarlo y no perderlo de vista.</li>
+           <li>Un <b>toString() legible</b>, porque va a imprimirse muchas veces.</li>
+           <li>Métodos que <b>comparan por contenido</b>, como <code>compararPrecioCon</code>.</li>
+         </ul>
+         <p class="note">Fíjate en <code>MAS_BARATO</code>, <code>IGUAL</code> y <code>MAS_CARO</code>: tres constantes <code>static final</code> usadas como <b>valores de retorno</b>. Leer <code>if (a.compararPrecioCon(b) == Producto.MAS_CARO)</code> es mucho más claro que leer <code>== 1</code>. Es exactamente lo que pide el ejercicio de las personas cuando habla del IMC.</p>` },
+
+    { t:"Recorrerla: toString hace el trabajo", file:"Catalogo", lines:[21,22,23,24,25], view:"split", panel:"console", run:true, tree:5,
+      log:["--- Catálogo ---",
+           "[A-100] Taladro               79,90 €   stock: 4",
+           "[A-215] Juego de brocas       12,50 €   stock: 30",
+           "[B-007] Nivel láser          134,00 €   stock: 2",
+           "Con descuento: [A-215] Juego de brocas       11,25 €   stock: 30",
+           "Productos creados: 3",
+           "",
+           "inf|Process finished with exit code 0"],
+      n:"El for-each entrega objetos Producto enteros, y al imprimirlos se invoca su toString. Esa salida alineada no la hace el bucle: la hace el String.format que escribiste dentro de la clase.",
+      q:{q:"Si Producto no tuviera toString(), ¿qué imprimiría ese bucle?",
+         a:"Algo como com.ies.poo.tienda.Producto@1b6d3586: el toString heredado de Object, que da el nombre de la clase y un código. Es la señal inconfundible de que falta escribirlo."},
+      h:`<p>El bucle no sabe nada de productos:</p>
+         <pre class="mini">for (Producto p : catalogo) {
+    System.out.println(p);
+}</pre>
+         <p>Toda la presentación vive <b>dentro de la clase</b>, en su <code>toString()</code>. Si mañana quieres cambiar cómo se ve un producto, tocas un sitio y cambia en todo el programa.</p>
+         <p>Ese es el reparto de responsabilidades que persigue la orientación a objetos: <b>cada clase sabe mostrarse a sí misma</b>, y quien la usa solo pide que se muestre.</p>
+         <p class="note">El <code>%-18s</code> alinea el nombre a la izquierda en 18 caracteres y el <code>%8.2f</code> alinea el precio a la derecha con dos decimales. Por eso la lista sale en columnas. Lo tienes en el anexo.</p>` },
+
+    { t:"Buscar por el identificador", file:"Catalogo", lines:[27,28,29,30,31,32,33,34,40,41,42,43,44,45,46,47,48,49,50,51], view:"split", panel:"teoria", tree:5,
+      n:"Y esta es la operación que vas a escribir una y otra vez: recorrer la colección comparando un atributo y devolver el objeto encontrado, o null si no está.",
+      q:{q:"¿Por qué se compara con equals y no con ==?",
+         a:"Porque codigo es un String, y == compararía referencias: dos cadenas con el mismo texto pueden ser objetos distintos y daría false. Con tipos primitivos (un int de ID) sí se usa ==."},
+      h:`<p>El patrón, que conviene tener grabado:</p>
+         <pre class="mini">for (Producto p : lista) {
+    if (p.obtenerCodigo().equals(codigo)) {
+        return p;        // encontrado: se devuelve el objeto
+    }
+}
+return null;             // recorrida entera y no estaba</pre>
+         <p>Devolver <code>null</code> obliga a quien llame a comprobarlo, y por eso el <code>if (encontrado != null)</code> de la línea 29. Saltárselo es la vía rápida al <code>NullPointerException</code>.</p>
+         <h4>La misma búsqueda, tres usos</h4>
+         <table class="tbl">
+           <tr><th>Para…</th><th>Qué se hace con el resultado</th></tr>
+           <tr><td>Consultar</td><td>Imprimirlo si no es <code>null</code>.</td></tr>
+           <tr><td>Modificar</td><td>Llamar a sus <i>setters</i>: como es una referencia, <b>se cambia el que está en la lista</b>.</td></tr>
+           <tr><td>Comprobar que no se repite</td><td>Si devuelve algo distinto de <code>null</code>, ese identificador ya existe y no se añade.</td></tr>
+         </table>
+         <p class="note">Esto último es lo que pide el ejercicio de los empleados con el ID. No hace falta otro método: es esta misma búsqueda, usada antes del <code>add</code>.</p>` },
+
+    { t:"Modificar, borrar y ordenar", view:"teoria", tree:5,
+      n:"Con la búsqueda resuelta, el resto de operaciones salen casi solas. Aquí tienes las piezas sueltas; montarlas es parte de tu trabajo.",
+      h:`<p>Cuatro piezas que necesitarás, cada una de dos o tres líneas:</p>
+         <h4>Modificar</h4>
+         <p>No hay que sacar el objeto, cambiarlo y volver a meterlo. La lista guarda <b>referencias</b>: si tienes el objeto, lo cambias y ya está cambiado en la lista.</p>
+         <pre class="mini">Producto p = buscarPorCodigo(lista, codigo);
+if (p != null) {
+    p.establecerPrecio(nuevoPrecio);   // la lista ya lo ve cambiado
+}</pre>
+         <h4>Eliminar</h4>
+         <p><code>lista.remove(objeto)</code> necesita saber cuándo dos productos son «el mismo», y eso es <code>equals</code>. Mientras no lo escribas, lo seguro es borrar el objeto que te devolvió la búsqueda, que es literalmente el mismo:</p>
+         <pre class="mini">Producto p = buscarPorCodigo(lista, codigo);
+if (p != null) lista.remove(p);</pre>
+         <h4>Acumular y buscar el máximo</h4>
+         <p>Un recorrido, una variable acumuladora y nada más. Para el máximo, empieza por el primero y ve comparando; cuidado con la lista vacía.</p>
+         <pre class="mini">double total = 0;
+for (Producto p : lista) total += p.obtenerPrecio();</pre>
+         <h4>Ordenar por un atributo</h4>
+         <p><code>Collections.sort(lista)</code> a secas <b>no compila</b> con tus clases: Java no sabe qué significa «menor» para un <code>Producto</code>. Hay dos caminos, y los dos se ven en unidades posteriores: implementar <code>Comparable</code> en la clase, o pasarle un <code>Comparator</code> al <code>sort</code>. Con lo que sabes ahora, siempre puedes ordenar a mano con el algoritmo de burbuja usando <code>compararPrecioCon</code>.</p>
+         <p class="warn">Estas piezas están sueltas a propósito. Los ejercicios de la entrega piden <b>montarlas tú</b> en un programa con menú: ahí está el aprendizaje.</p>` }
+  ]}
+]},
+
+/* =========================================================
+   7. EL OBJETO Y EL MUNDO EXTERIOR
+   ========================================================= */
+{ id:"c7", title:"7. El objeto y el mundo exterior", sections:[
+
+  { id:"s71", title:"Pasar y devolver objetos", steps:[
+
+    { t:"Un primitivo se copia, un objeto no", file:"PasoObjetos", lines:[11,12,13,14,16,17,18,19,27,28,29,31,32,33,34], view:"split", panel:"console", run:true, tree:5,
+      log:["n sigue valiendo 10",
+           "p ahora es (8, 9)",
+           "simétrico: (-8, -9)",
+           "p intacto: (8, 9)",
+           "",
+           "inf|Process finished with exit code 0"],
+      n:"Mira la salida. El método duplicar recibe un entero y no cambia nada: ha trabajado sobre su propia copia. El método desplazar recibe un Punto y sí lo cambia: ha recibido una copia de la referencia, que apunta al mismo objeto.",
+      q:{q:"Si dentro de desplazar escribiéramos punto = new Punto(0,0); ¿cambiaría el punto de main?",
+         a:"No. Eso solo haría que la variable local del método apunte a otro sitio; el objeto original seguiría igual. Lo que llega al objeto del llamante es tocarlo con sus métodos, no reasignar el parámetro."},
+      h:`<p>Esta es la razón por la que los boletines pueden escribir <code>public static void leerAlumno(Alumno a)</code> sin devolver nada: el método rellena el objeto que recibe, y quien lo llamó ve los cambios.</p>
+         <table class="tbl">
+           <tr><th>El parámetro es…</th><th>El método recibe…</th><th>¿Afecta al original?</th></tr>
+           <tr><td>int, double, char, boolean</td><td>Una copia del valor</td><td>No</td></tr>
+           <tr><td>Un objeto (Punto, String, una lista…)</td><td>Una copia de la referencia</td><td>Sí, si llama a sus métodos</td></tr>
+         </table>
+         <p class="warn">El caso raro es <code>String</code>: también es un objeto, pero es <b>inmutable</b>, no tiene ningún método que lo cambie. Por eso parece comportarse como un primitivo cuando se pasa a un método.</p>` },
+
+    { t:"De función externa a método de la clase", file:"PasoObjetos", lines:[21,22,23,24,36,37,38], view:"split", panel:"teoria", tree:5,
+      n:"Y aquí hay un cambio de perspectiva que merece la pena entender, porque es el que da sentido a toda la unidad. Fíjate en el método calcularSimetrico: está fuera de la clase y recibe el punto como parámetro. ¿Dónde debería estar en realidad?",
+      q:{q:"Si copiaAlumno(origen, destino) se escribiera dentro de la clase Alumno, ¿cuántos parámetros necesitaría?",
+         a:"Uno solo. El objeto destino sería this, el objeto sobre el que se invoca el método: origen.copiarEn(destino) o destino.copiarDesde(origen). Es justo lo que plantea la última pregunta de ese boletín."},
+      h:`<p>Compara las dos formas de escribir lo mismo:</p>
+         <div class="cols">
+           <div class="box bad"><h4>Fuera de la clase</h4><pre class="mini" style="margin:0">static Punto simetrico(Punto p) {
+    return new Punto(-p.obtenerX(),
+                     -p.obtenerY());
+}
+
+Punto s = simetrico(p);</pre><p class="s">El punto es un dato que se le pasa a una función.</p></div>
+           <div class="box ok"><h4>Dentro de la clase</h4><pre class="mini" style="margin:0">// en Punto.java
+public Punto calcularSimetrico() {
+    return new Punto(-this.x, -this.y);
+}
+
+Punto s = p.calcularSimetrico();</pre><p class="s">El punto sabe calcular su propio simétrico.</p></div>
+         </div>
+         <p>Al meterlo dentro, el parámetro <b>desaparece</b>: pasa a ser <code>this</code>. Y el método gana acceso directo a los atributos privados, sin pasar por los <i>getters</i>.</p>
+         <p class="note">Ese es el salto de la programación estructurada a la orientada a objetos: dejas de escribir <b>funciones que manipulan datos</b> y empiezas a escribir <b>objetos que saben hacer cosas</b>. Cuando dudes de dónde poner un método, pregúntate de quién es la responsabilidad.</p>` }
+  ]},
+
+  { id:"s72", title:"Datos que vienen de fuera", steps:[
+
+    { t:"Construir objetos con Scanner", view:"split", panel:"tabla", tabla:"scanner", file:"Producto", lines:[26,27,28,29,30,31,32,33], tree:5,
+      n:"Hasta ahora todos los objetos los hemos creado con valores escritos en el código. En los ejercicios te van a pedir que los datos los escriba el usuario por teclado, y ahí aparece un problema de orden: hay que validar antes de construir.",
+      h:`<p>El esqueleto es siempre el mismo: leer, validar y solo entonces construir.</p>
+         <pre class="mini">Scanner sc = new Scanner(System.in);
+
+System.out.print("Código: ");
+String codigo = sc.nextLine();
+
+System.out.print("Precio: ");
+double precio = sc.nextDouble();
+sc.nextLine();                    // consumir el salto de línea pendiente
+
+Producto p = new Producto(codigo, nombre, precio, stock);</pre>
+         <p class="warn">La trampa que pilla a todo el mundo: después de un <code>nextInt()</code> o un <code>nextDouble()</code>, el salto de línea sigue en el buffer. El siguiente <code>nextLine()</code> devuelve una cadena vacía y parece que el programa «se salta» una pregunta. Se arregla con un <code>sc.nextLine()</code> de más, como en la línea del ejemplo.</p>
+         <p>Si el constructor valida —como hace <code>Producto</code>, que delega en sus <i>setters</i>— tienes <b>dos barreras</b>: la del teclado y la de la clase. Que el usuario escriba un precio negativo no debería poder crear un producto con precio negativo <b>aunque el programa principal se despiste</b>.</p>
+         <p class="note">Para leer un número de forma segura, <code>hasNextInt()</code> es mejor que un <code>try-catch</code>: pregunta sin consumir, así que puedes volver a pedirlo en un bucle.</p>` },
+
+    { t:"Valores aleatorios", view:"split", panel:"teoria", file:"Dni", lines:[13,14,45,46,47,48], tree:5,
+      n:"Otra cosa que te van a pedir es generar valores aleatorios dentro de un constructor. Se hace con la clase Random, y la idea importante es que ese cálculo pertenece a la clase, no al programa principal.",
+      h:`<p>Dos formas de obtener un número al azar:</p>
+         <pre class="mini">import java.util.Random;
+
+Random azar = new Random();
+int n = azar.nextInt(90000000) + 10000000;   // entre 10.000.000 y 99.999.999
+
+// o, sin importar nada:
+int m = (int) (Math.random() * 90000000) + 10000000;</pre>
+         <p>Lo interesante no es el <code>Random</code>, es <b>dónde va</b>. Si el valor se genera en el constructor, dentro de un método privado, entonces:</p>
+         <ul>
+           <li>Todo objeto nace con su valor puesto, sin que el programa principal tenga que acordarse.</li>
+           <li>Nadie puede crear un objeto sin él.</li>
+           <li>Si el algoritmo cambia, se cambia en un sitio.</li>
+         </ul>
+         <p>Mira la clase <code>Dni</code> de la izquierda: el constructor llama a <code>establecer</code>, que valida, y la letra se calcula con un método <b>privado y estático</b>. Un objeto <code>Dni</code> inválido no puede existir.</p>
+         <p class="note">Si necesitas que las pruebas salgan siempre igual, <code>new Random(42)</code> con una semilla fija devuelve siempre la misma secuencia. Muy útil mientras depuras.</p>` },
+
+    { t:"El esqueleto de una aplicación con menú", view:"split", panel:"tabla", tabla:"tecnicas", file:"Catalogo", lines:[12,13,14,15], tree:5,
+      n:"Y la última pieza: el bucle que repite el menú hasta que el usuario decide salir. Aquí tienes el esqueleto vacío; rellenarlo con las operaciones es el ejercicio.",
+      h:`<p>La estructura es un <code>do-while</code> con un <code>switch</code> dentro, y la colección declarada <b>fuera</b> del bucle para que sobreviva entre vueltas:</p>
+         <pre class="mini">List&lt;Producto&gt; lista = new ArrayList&lt;&gt;();
+Scanner sc = new Scanner(System.in);
+int opcion;
+
+do {
+    System.out.println("""
+            1. Añadir
+            2. Mostrar todos
+            3. Buscar
+            ...
+            0. Salir""");
+    opcion = sc.nextInt();
+    sc.nextLine();
+
+    switch (opcion) {
+        case 1 -&gt; { /* TODO */ }
+        case 2 -&gt; { /* TODO */ }
+        case 3 -&gt; { /* TODO */ }
+        case 0 -&gt; System.out.println("Hasta luego");
+        default -&gt; System.out.println("Opción no válida");
+    }
+} while (opcion != 0);</pre>
+         <p>Tres decisiones de diseño que marcan la diferencia:</p>
+         <ol>
+           <li>La <b>lista va fuera del bucle</b>. Si la declaras dentro, se vacía en cada vuelta.</li>
+           <li>Cada opción debería llamar a <b>un método</b>, no llevar veinte líneas dentro del <code>case</code>. Un <code>main</code> de trescientas líneas es imposible de corregir y de depurar.</li>
+           <li>Antes de listar, buscar o borrar, <b>comprueba si la lista está vacía</b> y dilo con un mensaje. Es un requisito explícito del ejercicio de los empleados.</li>
+         </ol>
+         <p class="note">La tabla de la derecha enlaza cada cosa que piden los boletines con el capítulo donde está explicada. Úsala como lista de comprobación antes de entregar.</p>` }
+  ]}
+]},
+
+/* =========================================================
+   8. LOS EJERCICIOS DE LA ENTREGA
+   ========================================================= */
+{ id:"c8", title:"8. Los ejercicios de la entrega", sections:[
+
+  { id:"s81", title:"Qué hay que entregar", steps:[
+
+    { t:"Los cuatro ejercicios obligatorios", view:"split", panel:"tabla", tabla:"entrega", file:"Producto", lines:[7,8,9,10,11,12], tree:5,
+      n:"Estos son los cuatro ejercicios obligatorios de la entrega, con su peso. Aquí tienes solo el enunciado y la pista de dónde está explicada cada técnica: resolverlos es tu trabajo.",
+      h:`<p>El reparto: Cuentas un 10 %, Personas un 20 %, Gestión de libros un 40 % y Gestión de empleados un 30 %. El peso crece con la complejidad: los dos primeros son <b>una clase bien hecha</b>; los dos últimos son una clase bien hecha <b>más</b> un programa que la usa dentro de una colección.</p>
+
+         <h4>1 · Cuentas &nbsp;<span style="opacity:.6;font-weight:400">10 %</span></h4>
+         <p>Clase <code>Cuenta</code> con <b>titular</b> y <b>cantidad</b> (puede tener decimales). El titular es obligatorio y la cantidad opcional: dos constructores que lo cumplan. Sus <i>get</i>, <i>set</i> y <code>toString()</code>, más dos métodos especiales:</p>
+         <ul>
+           <li><code>ingresar(double cantidad)</code> — si la cantidad es negativa, no se hace nada.</li>
+           <li><code>retirar(double cantidad)</code> — si al restar quedara en negativo, la cuenta pasa a 0.</li>
+         </ul>
+         <p>Un programa principal que cree 2 objetos, invoque a esos métodos e imprima los objetos.</p>
+
+         <h4>2 · Personas &nbsp;<span style="opacity:.6;font-weight:400">20 %</span></h4>
+         <p>Clase <code>Persona</code> con nombre, edad, DNI, sexo (H/M), peso y altura, <b>no accesibles directamente</b>. Todos los atributos salvo el DNI arrancan con su valor por defecto; el sexo, hombre, <b>mediante una constante</b>. Tres constructores: por defecto, con nombre, edad y sexo, y con todos los atributos. Métodos:</p>
+         <ul>
+           <li><code>calcularIMC()</code> — peso / altura², devolviendo <b>-1, 0 o 1</b> mediante constantes.</li>
+           <li><code>esMayorDeEdad()</code> — devuelve un <code>boolean</code>.</li>
+           <li><code>comprobarSexo(char sexo)</code> y <code>generaDNI()</code> — <b>no visibles al exterior</b>; el segundo se invoca al construir.</li>
+           <li><code>toString()</code> y los <i>set</i> de cada atributo, <b>salvo el del DNI</b>.</li>
+         </ul>
+         <p>Un ejecutable que lea por teclado y cree 3 objetos: uno con todo lo leído, otro sin peso ni altura y otro por defecto al que se le dan valores con los <i>set</i>.</p>
+
+         <h4>3 · Gestión de libros &nbsp;<span style="opacity:.6;font-weight:400">40 %</span></h4>
+         <p>Clase <code>Libro</code> con ISBN, título, autor y número de páginas, sus <i>get</i> y <i>set</i>, y un <code>toString()</code> con el formato pedido. Después, un programa que mantenga un <b>ArrayList de libros</b> y un menú con ocho opciones: añadir, mostrar todos, buscar por ISBN, modificar por ISBN, eliminar por ISBN, contar, vaciar y salir. El menú se repite hasta que se elige salir, validando la entrada.</p>
+
+         <h4>4 · Gestión de empleados &nbsp;<span style="opacity:.6;font-weight:400">30 %</span></h4>
+         <p>Un <b>ArrayList de empleados</b> con menú: registrar, listar, buscar por puesto, subir el salario de un ID un porcentaje, calcular la nómina total, mostrar el de mayor salario y ordenar por salario ascendente o descendente. Requisitos adicionales: <b>validar que el ID no se repita</b> y <b>contemplar que la lista esté vacía</b>.</p>
+
+         <h4>Por dónde empezar</h4>
+         <ol>
+           <li>Haz primero la clase completa, con un <code>main</code> de prueba de cuatro líneas que cree un objeto y lo imprima. Hasta que eso no funcione, no sigas.</li>
+           <li>Cuando la clase esté bien, monta la lista: añade tres objetos a mano y lístalos.</li>
+           <li>Cuando la lista funcione, añade el menú <b>una opción cada vez</b>, probándola antes de pasar a la siguiente.</li>
+         </ol>
+         <p class="warn">El error más común en estas entregas no es técnico: es escribir las trescientas líneas de golpe y ejecutarlas por primera vez al final. Cuando algo falle, no sabrás dónde mirar.</p>` },
+
+    { t:"Lista de comprobación", view:"split", panel:"tabla", tabla:"tecnicas", file:"Producto", lines:[14,15,16,17,18,19,20,21,22,23,24], tree:5,
+      n:"Y esta es la lista de comprobación: cada frase de los enunciados, la técnica que la resuelve y el capítulo donde está explicada. Repásala antes de entregar.",
+      h:`<p>Antes de dar una entrega por terminada, pásale esta revisión a cada clase:</p>
+         <h4>La clase</h4>
+         <ul>
+           <li>¿Todos los atributos son <code>private</code>?</li>
+           <li>¿Hay <i>setter</i> de cosas que no deberían poder cambiarse (un ID, un código, un DNI)?</li>
+           <li>¿Los <i>setters</i> que lo necesitan <b>validan</b>, o son un simple volcado?</li>
+           <li>¿Los métodos de apoyo que nadie necesita fuera son <code>private</code>?</li>
+           <li>¿Hay constantes donde el enunciado pide constantes, o hay números sueltos?</li>
+           <li>¿El <code>toString()</code> devuelve <b>toda</b> la información y con el formato pedido?</li>
+           <li>¿Los constructores dejan el objeto en un estado válido, sin repetir código entre ellos?</li>
+         </ul>
+         <h4>El programa</h4>
+         <ul>
+           <li>¿La colección está declarada fuera del bucle del menú?</li>
+           <li>¿Se comprueba la lista vacía antes de listar, buscar o borrar?</li>
+           <li>¿Se valida la opción del menú y la entrada por teclado?</li>
+           <li>¿Cada opción llama a un método, o el <code>main</code> tiene doscientas líneas?</li>
+           <li>¿Se comprueba que un identificador no se repita antes de añadir?</li>
+           <li>¿Qué pasa si se busca algo que no existe? ¿Sale un mensaje o un <code>NullPointerException</code>?</li>
+         </ul>
+         <p class="note">Y una última: ejecuta el programa y <b>pórtate mal a propósito</b>. Letras donde pide números, opciones que no existen, borrar de una lista vacía, precios negativos. Si aguanta eso, está bien hecho.</p>` }
+  ]}
+]},
+
+/* =========================================================
+   ANEXO: FORMATEADO DE CADENAS
+   ========================================================= */
+{ id:"cx", title:"Anexo · Formateado de cadenas", sections:[
 
   { id:"s61", title:"String.format", steps:[
 
-    { t:"El método format", file:"Formato", lines:[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23], view:"split", panel:"teoria", tree:4,
+    { t:"El método format", file:"Formato", lines:[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23], view:"split", panel:"teoria", tree:6,
       n:"En Java, el método estático format de la clase String permite formatear los datos que se muestran al usuario. Recibe una cadena de formato, en la que se mezcla texto normal con especificadores de formato, y una lista de argumentos con los datos a formatear.",
       h:`<p>El método <code>format</code> tiene los siguientes argumentos:</p>
          <ul>
@@ -801,7 +1150,7 @@ Punto p2 = new Punto(p1);</pre>
          <p>Los especificadores comienzan siempre por <code>%</code>, que es un <b>carácter de escape</b>: sirve para indicar que lo que viene a continuación no es texto normal, sino algo especial. Como mínimo llevan el símbolo <code>%</code> y un carácter que indica la conversión a realizar, por ejemplo <code>%d</code>.</p>
          <p class="note">Lo mismo vale para <code>System.out.printf(...)</code>, que es exactamente <code>System.out.print(String.format(...))</code>. Por eso en los ejemplos de la unidad aparecen los dos indistintamente.</p>` },
 
-    { t:"Las conversiones más utilizadas", view:"split", panel:"tabla", tabla:"conversiones", file:"Formato", lines:[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23], tree:4,
+    { t:"Las conversiones más utilizadas", view:"split", panel:"tabla", tabla:"conversiones", file:"Formato", lines:[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23], tree:6,
       n:"La conversión se indica con un simple carácter y señala al método format cómo debe formatearse el argumento. Dependiendo del tipo de dato podemos usar unas conversiones u otras.",
       q:{q:"¿Qué imprime String.format(\"%b\", \"hola\") ?",
          a:"true. La conversión %b solo da false con el valor false o con null: con cualquier otro objeto escribe siempre true. Es una trampa clásica."},
@@ -812,7 +1161,7 @@ Punto p2 = new Punto(p1);</pre>
            <li>El <b>separador decimal</b> depende del idioma del sistema: en español sale coma, en inglés sale punto. Si necesitas un resultado fijo, se le pasa el idioma como primer argumento: <code>String.format(Locale.US, "%.2f", 10.5)</code>.</li>
          </ul>` },
 
-    { t:"Ancho y precisión", file:"Formato", lines:[25,26,27,28,29,30,31], view:"split", panel:"tabla", tabla:"modificadores", tree:4,
+    { t:"Ancho y precisión", file:"Formato", lines:[25,26,27,28,29,30,31], view:"split", panel:"tabla", tabla:"modificadores", tree:6,
       n:"Los modificadores se sitúan entre el carácter de escape y la letra que indica el tipo de conversión. Podemos especificar el número de caracteres que tendrá como mínimo la salida, y para los tipos con decimales también la precisión, que es el número de decimales mínimos que se mostrarán.",
       h:`<p>Los modificadores se sitúan <b>entre el <code>%</code> y la letra de la conversión</b>:</p>
          <pre class="mini">%[Ancho]Conversión
@@ -824,7 +1173,7 @@ Punto p2 = new Punto(p1);</pre>
          </ul>
          <p class="note">El ancho es la herramienta para <b>sacar tablas alineadas por consola</b> sin pelearse con los tabuladores: <code>System.out.printf("%-15s %8.2f%n", nombre, importe)</code> alinea el nombre a la izquierda en 15 caracteres y el importe a la derecha en 8, con dos decimales.</p>` },
 
-    { t:"Varios especificadores y los índices", file:"Formato", lines:[29,30,31,32,33,34,35,37,38,39,40], view:"split", panel:"console", run:true, tree:4,
+    { t:"Varios especificadores y los índices", file:"Formato", lines:[29,30,31,32,33,34,35,37,38,39,40], view:"split", panel:"console", run:true, tree:6,
       log:["Resultado: true",
            "Resultado: hola mundo",
            "Resultado: 10",
@@ -849,7 +1198,7 @@ Punto p2 = new Punto(p1);</pre>
 
   { id:"s62", title:"Cierre", steps:[
 
-    { t:"Lo que te llevas de la unidad", view:"teoria", tree:4,
+    { t:"Lo que te llevas de la unidad", view:"teoria", tree:6,
       n:"Y hasta aquí la unidad cinco. Has pasado de escribir programas como una sucesión de instrucciones a organizarlos en clases que guardan su propio estado y lo protegen. Repasa el resumen y, sobre todo, termina la clase Coche.",
       h:`<h4>El mapa de la unidad</h4>
          <table class="tbl">

@@ -14,7 +14,7 @@ a la derecha. No hay que instalar nada: todo funciona en el navegador.
 | Unidad | Título | Pasos | Enlace |
 |---|---|---|---|
 | 4 | Estructuras de datos dinámicas | 56 | [ud04/](ud04/) |
-| 5 | POO: clases y objetos | 60 | [ud05/](ud05/) |
+| 5 | POO: clases y objetos | 76 | [ud05/](ud05/) |
 
 ### Unidad 4 — Estructuras de datos dinámicas
 
@@ -36,9 +36,18 @@ censo de población y contador de palabras.
 3. Utilización de métodos y atributos
 4. Encapsulación, control de acceso y visibilidad
 5. Constructores
-6. Anexo: formateado de cadenas
+6. Objetos compuestos y colecciones de objetos
+7. El objeto y el mundo exterior: paso de objetos, Scanner, menú
+8. Los ejercicios de la entrega
+9. Anexo: formateado de cadenas
 
-Clases de ejemplo: `Punto`, `Rectangulo`, `Dni` y `Coche` (ejercicio propuesto).
+Clases de ejemplo: `Punto`, `Rectangulo`, `Dni`, `Segmento`, `Pantalla`, `Producto`
+y `Bicicleta` (ejercicio propuesto).
+
+Los capítulos 6, 7 y 8 cubren lo que piden los boletines de ejercicios de la unidad:
+composición, arrays como estado del objeto, `ArrayList` de objetos propios, búsqueda por
+identificador, `Scanner` y el esqueleto del menú. **Los enunciados de los boletines se
+recogen sin resolver**: el tutorial explica las técnicas con otros ejemplos.
 Todo el código Java que aparece en el tutorial compila y se ejecuta tal cual con JDK 17 o superior.
 
 ## Cómo se usa

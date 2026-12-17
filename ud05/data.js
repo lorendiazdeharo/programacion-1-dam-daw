@@ -167,16 +167,68 @@ window.UML = {
      note:"Cuatro métodos privados de apoyo y dos parejas de métodos sobrecargados."}]
  },
 
- "coche": { title:"Coche: tu turno",
-   classes:[{name:"Coche",
-     attrs:["+ RUEDAS : int {static, final}","- cochesFabricados : int {static}",
+ "bicicleta": { title:"Bicicleta: tu turno",
+   classes:[{name:"Bicicleta",
+     attrs:["+ RUEDAS : int {static, final}","+ VELOCIDAD_MAXIMA : double {static, final}",
+            "- bicicletasFabricadas : int {static}",
             "- marca : String","- modelo : String","- color : String",
             "- anyo : int","- velocidad : double"],
-     methods:["«constructor» + Coche()","«constructor» + Coche(marca, modelo, color, anyo)",
-              "«constructor» + Coche(c : Coche)",
-              "+ acelerar(incremento : double) : void","+ frenar(decremento : double) : void",
-              "+ obtenerCochesFabricados() : int {static}","+ toString() : String"],
+     methods:["«constructor» + Bicicleta()","«constructor» + Bicicleta(marca, modelo, color, anyo)",
+              "«constructor» + Bicicleta(b : Bicicleta)",
+              "+ pedalear(incremento : double) : void","+ frenar(decremento : double) : void",
+              "+ obtenerBicicletasFabricadas() : int {static}","+ toString() : String"],
      note:"Este es el diagrama al que tienes que llegar en el momento de práctica."}]
+ },
+
+ "segmento": { title:"Composición: Segmento está hecho de Puntos",
+   classes:[{name:"Segmento",
+     attrs:["- origen : Punto","- destino : Punto"],
+     methods:["«constructor» + Segmento(origen : Punto, destino : Punto)",
+              "«constructor» + Segmento(x1, y1, x2, y2 : int)",
+              "+ obtenerOrigen() : Punto",
+              "+ calcularLongitud() : double",
+              "+ calcularPuntoMedio() : Punto",
+              "+ toString() : String"],
+     note:"Los dos atributos no son números: son objetos de una clase que ya teníamos. A esta relación se la llama composición, y se lee «un Segmento TIENE dos Puntos»."},
+    {name:"Punto",
+     attrs:["- x : int","- y : int"],
+     methods:["+ obtenerX() : int","+ obtenerY() : int","+ toString() : String"],
+     note:"Punto no se entera de nada: no sabe que alguien lo está usando como pieza. Esa independencia es lo que permite reutilizarlo."}]
+ },
+
+ "pantalla": { title:"Pantalla: una matriz como estado",
+   classes:[{name:"Pantalla",
+     attrs:["+ ENCENDIDO : char {static, final}","+ APAGADO : char {static, final}",
+            "- pixeles : char[][]","- filas : int","- columnas : int"],
+     methods:["«constructor» + Pantalla(filas : int, columnas : int)",
+              "+ apagarTodo() : void",
+              "- esValida(f : int, c : int) : boolean",
+              "+ encender(f : int, c : int) : boolean",
+              "+ estaEncendido(f : int, c : int) : boolean",
+              "+ contarEncendidos() : int",
+              "+ mostrar() : void"],
+     note:"El array es privado y nadie de fuera lo toca: todas las operaciones pasan por métodos que comprueban los límites con esValida."}]
+ },
+
+ "producto": { title:"Producto: una clase pensada para una colección",
+   classes:[{name:"Producto",
+     attrs:["+ MAS_BARATO : int {static, final}","+ IGUAL : int {static, final}",
+            "+ MAS_CARO : int {static, final}","- productosCreados : int {static}",
+            "- codigo : String","- nombre : String","- precio : double","- stock : int"],
+     methods:["«constructor» + Producto(codigo, nombre, precio, stock)",
+              "«constructor» + Producto(codigo, nombre)",
+              "«constructor» + Producto(otro : Producto)",
+              "+ obtenerCodigo() : String","+ obtenerNombre() : String",
+              "+ obtenerPrecio() : double","+ obtenerStock() : int",
+              "+ establecerNombre(nombre : String) : void",
+              "+ establecerPrecio(precio : double) : void",
+              "+ establecerPrecio(precio : String) : void",
+              "+ establecerStock(stock : int) : void",
+              "+ aplicarDescuento(porcentaje : double) : void",
+              "+ compararPrecioCon(otro : Producto) : int",
+              "+ obtenerProductosCreados() : int {static}",
+              "+ toString() : String"],
+     note:"Tres cosas la hacen apta para una colección: un identificador que no se puede cambiar (codigo, sin setter), un toString legible, y métodos que comparan por contenido."}]
  }
 };
 
@@ -227,5 +279,49 @@ window.TABLAS = {
          ["%.3f","Tres decimales como mínimo, rellenando con ceros por la derecha","4,200"],
          ["%,d","Separador de millares del idioma","1.234.567"],
          ["%1$d","Índice de argumento: usa el primer argumento (el primero es el 1, no el 0)","se puede repetir las veces que haga falta"]]
+ },
+
+ "entrega": {
+   label:"Ejercicios obligatorios",
+   hint:"Los cuatro ejercicios de la entrega y su peso. <b>Aquí solo está el enunciado</b>; el detalle completo, en la explicación.",
+   cols:["Ejercicio","Peso","Qué técnicas necesitas"],
+   rows:[["1 · Cuentas","10 %","Encapsulación, setters que validan, constructores sobrecargados y toString. Capítulos 4 y 5."],
+         ["2 · Personas","20 %","Lo anterior más métodos privados, constantes como valor de retorno, Scanner y Random. Capítulos 4, 5 y 7."],
+         ["3 · Libros","40 %","Lo anterior más ArrayList de objetos, búsqueda por identificador y menú. Capítulos 6 y 7."],
+         ["4 · Empleados","30 %","Lo anterior más recorrer para acumular, buscar el máximo, validar duplicados y ordenar. Capítulo 6."]]
+ },
+
+ "tecnicas": {
+   label:"De la técnica al ejercicio",
+   hint:"Cada cosa que piden los boletines y el paso de este tutorial donde se explica.",
+   cols:["Lo que piden","Técnica","Capítulo"],
+   rows:[["«No queremos que se accedan directamente a ellos»","Atributos privados y métodos de acceso","4"],
+         ["«Si la cantidad es negativa, no se hará nada»","Setter que valida antes de asignar","4"],
+         ["«No será visible al exterior»","Método privado de apoyo","4"],
+         ["«Crea dos constructores que cumplan lo anterior»","Sobrecarga de constructores y this(...)","5"],
+         ["«Usa una constante para ello»","static final como valor por defecto o de retorno","2 y 7"],
+         ["«Devuelve toda la información del objeto»","toString() con String.format","5 y anexo"],
+         ["«Un objeto que contiene otro objeto»","Composición","6"],
+         ["«Representaremos el tablero como un array»","Un array o matriz como atributo privado","6"],
+         ["«Mantén un ArrayList de objetos»","Colección de objetos propios","6"],
+         ["«Buscar por ISBN / por ID»","Recorrer comparando un atributo y devolver el objeto o null","6"],
+         ["«Validar que el ID no esté repetido»","La misma búsqueda, usada antes de añadir","6"],
+         ["«Ordenar por salario»","Comparar dos objetos por un atributo","6"],
+         ["«public static void leerAlumno(Alumno a)»","Pasar un objeto a un método: se modifica el original","7"],
+         ["«Pide por teclado…»","Scanner y validación antes de construir","7"],
+         ["«Genera un número aleatorio de 8 cifras»","Random dentro de un método privado","7"],
+         ["«El menú debe repetirse hasta salir»","do-while con switch","7"]]
+ },
+
+ "scanner": {
+   label:"Leer datos con Scanner",
+   hint:"El método que uses tiene que cuadrar con el tipo que esperas. Mezclarlos es la causa del fallo más típico.",
+   cols:["Método","Lee","Cuidado"],
+   rows:[["next()","Una palabra, hasta el primer espacio","Deja el salto de línea sin consumir."],
+         ["nextLine()","La línea entera, espacios incluidos","Para nombres y direcciones."],
+         ["nextInt()","Un entero","Si lo que viene no es un entero: InputMismatchException."],
+         ["nextDouble()","Un decimal","En español espera coma, no punto."],
+         ["hasNextInt()","No lee: pregunta si lo siguiente es un entero","La forma elegante de validar antes de leer."],
+         ["nextInt() + nextLine()","El problema clásico","Tras un nextInt(), el primer nextLine() devuelve vacío: hay que consumir el salto con un nextLine() extra."]]
  }
 };

@@ -245,7 +245,7 @@ table.grid th{background:var(--thead);color:var(--bright);font-weight:600;text-a
   border:1px solid var(--bd);position:sticky;top:0}
 table.grid td{padding:6px 9px;border:1px solid var(--bd);vertical-align:top;line-height:1.55}
 table.grid tr:nth-child(even) td{background:var(--row2)}
-table.grid td:first-child{font-family:var(--mono);color:var(--ann);white-space:nowrap}
+table.grid td:first-child{font-family:var(--mono);color:var(--ann);min-width:100px}
 table.grid td.si{color:var(--okc);font-weight:600}
 table.grid td.no{color:var(--err)}
 
@@ -566,7 +566,7 @@ const S = { i:0, view:"split", side:"teoria", bv:"console", bvOpen:false, theme:
 
 /* =================== RESALTADO DE SINTAXIS =================== */
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const TOK_JAVA = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/|\*[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)')|(@[A-Za-z][\w.]*)|\b(package|import|public|private|protected|class|interface|extends|implements|return|if|else|new|this|static|final|void|boolean|int|long|float|double|char|byte|short|true|false|null|for|while|do|try|catch|finally|throw|throws|switch|case|break|continue|abstract|super|instanceof)\b|\b(String|Object|Integer|Double|Character|Math|System|Punto|Rectangulo|Dni|Coche|Main|Formato|IllegalArgumentException|IllegalFormatException|NullPointerException|Locale|Override)\b|\b(\d+\.?\d*[LlFfDd]?)\b/g;
+const TOK_JAVA = /(\/\/[^\n]*)|(\/\*[\s\S]*?\*\/|\*[^\n]*)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)')|(@[A-Za-z][\w.]*)|\b(package|import|public|private|protected|class|interface|extends|implements|return|if|else|new|this|static|final|void|boolean|int|long|float|double|char|byte|short|true|false|null|for|while|do|try|catch|finally|throw|throws|switch|case|break|continue|abstract|super|instanceof)\b|\b(String|Object|Integer|Double|Character|Math|System|List|ArrayList|Collections|Scanner|Random|Punto|Rectangulo|Segmento|Pantalla|Producto|Catalogo|PasoObjetos|Bicicleta|Dni|Main|Formato|IllegalArgumentException|IllegalFormatException|NullPointerException|NumberFormatException|Locale|Override)\b|\b(\d+\.?\d*[LlFfDd]?)\b/g;
 
 function hl(line){
   const R = new RegExp(TOK_JAVA.source,"g");
@@ -859,7 +859,7 @@ const EN = {
   "Generate":"generate","Project":"project","Run":"run","Alt+Insert":"alt insert",
   "format":"format","printf":"print f","Locale":"locale","deprecated":"deprecated",
   "try-with-resources":"try with resources","AutoCloseable":"auto closeable","JDK":"jay dee kay",
-  "impedance mismatch":"impedance mismatch","Override":"override"
+  "ArrayList":"array list","List":"list","Collections":"collections","Scanner":"scanner","Random":"random","for-each":"for each","equals":"equals","nextLine":"next line","nextInt":"next int","hasNextInt":"has next int","getOrDefault":"get or default","Comparable":"comparable","Comparator":"comparator","switch":"switch","case":"case","do-while":"do while","ID":"eye dee","DNI":"dee ene eye","IMC":"i eme ce","NumberFormatException":"number format exception","Override":"override"
 };
 const EN_KEYS = Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
 const RE_SEG = new RegExp("@([A-Za-z][\\w.]*)|\\b(" + EN_KEYS.join("|") + ")\\b","g");
